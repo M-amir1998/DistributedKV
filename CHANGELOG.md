@@ -9,3 +9,9 @@ versioning once a release is tagged; until then versions are `v0.1.0-dev`.
 - Repository bootstrap: Go module, `dkv-server` version stub, Makefile,
   local CI scripts, Jenkinsfile skeleton, security/contributing policies and
   status tracking documents.
+- `internal/vfs`: filesystem seam with OS implementation (exclusive lock
+  files) and an in-memory crash model (unsynced data and directory entries
+  lost on crash, torn tails, failpoint hooks).
+- `pkg/kv` contract, `internal/keyspace` namespaces, `internal/storage`
+  store interface, `internal/refmodel` oracle and `pkg/engine` embedded API
+  (Get/Put/Delete/CAS/WriteBatch/Scan).
