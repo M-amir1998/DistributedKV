@@ -258,17 +258,18 @@ func CompareAll(t *testing.T, s storage.Store, ref *refmodel.Model) {
 	}
 }
 
+// sameRec compares two lookups under the Store contract: a tombstone and a
+// missing key are equivalent (compaction may garbage-collect tombstones);
+// live records must agree on key, sequence and value.
 func sameRec(a storage.Record, af bool, b storage.Record, bf bool) bool {
-	if af != bf {
+	aLive, bLive := af && !a.Tombstone, bf && !b.Tombstone
+	if aLive != bLive {
 		return false
 	}
-	if !af {
+	if !aLive {
 		return true
 	}
-	if a.Tombstone != b.Tombstone || a.Seq != b.Seq || !bytes.Equal(a.Key, b.Key) {
-		return false
-	}
-	return a.Tombstone || bytes.Equal(a.Value, b.Value)
+	return a.Seq == b.Seq && bytes.Equal(a.Key, b.Key) && bytes.Equal(a.Value, b.Value)
 }
 
 func put(k, v string) *storage.Batch {

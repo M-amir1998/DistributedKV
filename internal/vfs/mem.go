@@ -42,6 +42,7 @@ type Mem struct {
 	hook    Hook
 	gen     uint64 // incremented by Crash; stale handles fail
 	ops     int    // count of mutating operations (for failpoint ordinals)
+	killAt  int    // absolute op ordinal at which the "process" dies (0 = never)
 }
 
 var _ FS = (*Mem)(nil)
@@ -70,8 +71,27 @@ func (m *Mem) Ops() int {
 	return m.ops
 }
 
+// KillAfter makes the n-th mutating operation from now, and every later
+// one, fail with ErrInjected: a deterministic model of process death at an
+// exact persistence boundary. Follow with Crash and Revive.
+func (m *Mem) KillAfter(n int) {
+	m.mu.Lock()
+	m.killAt = m.ops + n
+	m.mu.Unlock()
+}
+
+// Revive clears KillAfter.
+func (m *Mem) Revive() {
+	m.mu.Lock()
+	m.killAt = 0
+	m.mu.Unlock()
+}
+
 func (m *Mem) check(op, name string) error {
 	m.ops++
+	if m.killAt > 0 && m.ops >= m.killAt {
+		return fmt.Errorf("%s %s: %w (process killed)", op, name, ErrInjected)
+	}
 	if m.hook != nil {
 		if err := m.hook(op, name); err != nil {
 			return fmt.Errorf("%s %s: %w", op, name, err)

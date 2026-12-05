@@ -2,10 +2,9 @@
 
 ## Current milestone
 
-Milestone 5 complete (SSTable + Bloom). Next: milestone 6 — `internal/lsm`:
-manifest (atomic replace), WAL per memtable, freeze/flush ordering, recovery
-(manifest → tables → replay WALs ≥ logNumber), size-tiered compaction with
-tombstone retention, k-way merge scans, crash failpoint tests vs refmodel.
+Milestone 6 complete (`internal/lsm`). Next: milestone 7 — `engine.Open`
+over the LSM, standalone `dkv-bench` (seeded workloads, histograms, results
+manifest), measured baseline docs.
 
 ## Resume commands
 

@@ -119,3 +119,14 @@ func (s *Model) Snapshot() []storage.Record {
 func copyRec(r storage.Record) storage.Record {
 	return storage.Record{Key: kv.Clone(r.Key), Value: kv.Clone(r.Value), Seq: r.Seq, Tombstone: r.Tombstone}
 }
+
+// Clone returns an independent deep copy of the model.
+func (s *Model) Clone() *Model {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	c := &Model{m: make(map[string]storage.Record, len(s.m)), last: s.last}
+	for k, r := range s.m {
+		c.m[k] = copyRec(r)
+	}
+	return c
+}

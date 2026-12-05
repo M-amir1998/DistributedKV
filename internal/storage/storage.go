@@ -92,7 +92,9 @@ func (b *Batch) Lookup(key []byte) (Op, bool) {
 // serialized internally; readers observe either all or none of a batch.
 type Store interface {
 	// Get returns the newest record for key. found is false when the key is
-	// missing; a tombstone is returned with found=true and Tombstone=true.
+	// missing. A deleted key is reported either as a tombstone (found=true,
+	// Tombstone=true) or, once compaction has garbage-collected the
+	// tombstone, as missing; callers must treat both as absent.
 	Get(key []byte) (rec Record, found bool, err error)
 	// Apply atomically writes b with sequence seq, which must be greater than
 	// LastSeq(). Durability follows the store's sync policy.

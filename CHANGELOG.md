@@ -23,3 +23,7 @@ versioning once a release is tagged; until then versions are `v0.1.0-dev`.
 - `internal/bloom` (double-hashing filter, versioned, safe disable) and
   `internal/sstable` (checksummed blocks, sparse index, validated footer,
   ReadAt reader, iterator) with corruption and fuzz tests.
+- `internal/lsm`: manifest-backed LSM store with WAL-per-memtable, ordered
+  flush publication, size-tiered compaction with safe tombstone handling,
+  k-way merge scans, fail-closed recovery, sync modes, disk quota and
+  crash-at-every-boundary tests.

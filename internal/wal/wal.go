@@ -28,6 +28,7 @@ import (
 	"io"
 	"strconv"
 	"strings"
+	"sync/atomic"
 
 	"github.com/M-amir1998/DistributedKV/internal/codec"
 	"github.com/M-amir1998/DistributedKV/internal/vfs"
@@ -116,7 +117,7 @@ type Writer struct {
 	f      vfs.File
 	path   string
 	num    uint64
-	size   int64
+	size   atomic.Int64
 	failed error
 	buf    []byte
 	maxP   uint32
@@ -143,7 +144,9 @@ func Create(fs vfs.FS, dir string, num uint64, kind Kind) (*Writer, error) {
 		f.Close()
 		return nil, fmt.Errorf("%w: %v", ErrFatal, err)
 	}
-	return &Writer{fs: fs, f: f, path: path, num: num, size: int64(len(hdr)), maxP: DefaultMaxPayload}, nil
+	w := &Writer{fs: fs, f: f, path: path, num: num, maxP: DefaultMaxPayload}
+	w.size.Store(int64(len(hdr)))
+	return w, nil
 }
 
 // OpenAppend reopens an existing segment for appending after recovery. The
@@ -161,7 +164,7 @@ func OpenAppend(fs vfs.FS, dir string, num uint64, kind Kind, validEnd int64) (*
 		f.Close()
 		return nil, err
 	}
-	w := &Writer{fs: fs, f: f, path: path, num: num, size: size, maxP: DefaultMaxPayload}
+	w := &Writer{fs: fs, f: f, path: path, num: num, maxP: DefaultMaxPayload}
 	if validEnd < HeaderSize {
 		if err := f.Truncate(0); err != nil {
 			f.Close()
@@ -185,7 +188,7 @@ func OpenAppend(fs vfs.FS, dir string, num uint64, kind Kind, validEnd int64) (*
 		f.Close()
 		return nil, fmt.Errorf("%w: %v", ErrFatal, err)
 	}
-	w.size = validEnd
+	w.size.Store(validEnd)
 	return w, nil
 }
 
@@ -199,7 +202,7 @@ func (w *Writer) Append(typ uint8, payload []byte) error {
 	}
 	w.buf = codec.AppendFrame(w.buf[:0], typ, payload)
 	n, err := w.f.Write(w.buf)
-	w.size += int64(n)
+	w.size.Add(int64(n))
 	if err == nil && n != len(w.buf) {
 		err = io.ErrShortWrite
 	}
@@ -226,7 +229,7 @@ func (w *Writer) Sync() error {
 func (w *Writer) Failed() error { return w.failed }
 
 // Size returns the segment size in bytes.
-func (w *Writer) Size() int64 { return w.size }
+func (w *Writer) Size() int64 { return w.size.Load() }
 
 // Num returns the segment number.
 func (w *Writer) Num() uint64 { return w.num }
