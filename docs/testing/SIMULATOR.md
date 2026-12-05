@@ -46,6 +46,8 @@ fabricated violation.
 | `TestDurableTermAndVoteSurviveCrashes` | 20 full-cluster crash/restart rounds; recovered term/vote equals durable state |
 | `TestRandomFaultsKeepElectionSafety` | 40 seeds × 150 random steps (crash, restart, one-way link block, heal, propose), 5 nodes, 10% loss, 5% duplication, 1–40 ms delay. Non-vacuity is asserted: 347 leader terms, 881 committed entries, 664 crashes and about 583k invariant checks with zero violations |
 | `TestSlowNetworkCatchUp` | 20 seeds, 15–25 ms one-way delay, so the round trip exceeds the heartbeat interval. A partitioned follower catches up after heal. This is a regression test for a reject-livelock bug found in review: rejections were dropped whenever a heartbeat had re-issued the probe under a new request ID |
+| `TestCommittedEntriesSurviveFaults` | 30 seeds × 120 steps of crashes, restarts, random 2/3 partitions and heals, 5% loss and duplication, proposals on every self-believed leader. After quiescence every committed proposal is applied on every node, and all nodes apply identical sequences. Measured: 394 proposals, 384 committed, 10 lost before commit (never acknowledged) |
+| `TestMinorityLeaderProposalsNeverCommit` | 30 seeds, 5 nodes. An isolated old leader accepts proposals until CheckQuorum demotes it. None of them ever commits or is applied anywhere, and the old leader converges to the majority history |
 
 Not yet exercised (milestone 13): log compaction, `MsgSnap` and
 `InstallSnapshot`. The simulator never compacts in milestone 8. The

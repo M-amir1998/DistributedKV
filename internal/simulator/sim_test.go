@@ -318,3 +318,199 @@ func TestSlowNetworkCatchUp(t *testing.T) {
 		}
 	}
 }
+
+type proposal struct {
+	index, term uint64
+	data        string
+}
+
+// committed reports whether (index, term) was applied anywhere: the point at
+// which a client would have been told "success".
+func committed(s *Sim, p proposal) bool {
+	k, ok := s.Inv.applied[p.index]
+	return ok && k.term == p.term
+}
+
+// quiesce heals the network, restarts every node, removes noise and runs
+// until all nodes applied the highest committed index.
+func quiesce(t *testing.T, s *Sim, seed int64) {
+	t.Helper()
+	s.Heal()
+	s.SetNetwork(1, 8, 0, 0)
+	for _, id := range s.IDs {
+		s.Restart(id)
+	}
+	ok := s.RunUntil(func() bool {
+		l := s.Leader()
+		if l == raft.None {
+			return false
+		}
+		c := s.Nodes[l].Raft.Status().Commit
+		for _, id := range s.IDs {
+			if st := s.Nodes[id].Raft.Status(); st.Applied < c || st.Term != s.Nodes[l].Raft.Term() {
+				return false
+			}
+		}
+		return true
+	}, 30000)
+	if !ok || s.Err != nil {
+		t.Fatalf("seed %d: cluster did not converge (err=%v)", seed, s.Err)
+	}
+}
+
+// TestCommittedEntriesSurviveFaults: every proposal that committed (was
+// applied anywhere) under crashes, partitions and message loss is eventually
+// applied, identically, by every node; nothing else is.
+func TestCommittedEntriesSurviveFaults(t *testing.T) {
+	total, acked := 0, 0
+	for seed := int64(1); seed <= 30; seed++ {
+		cfg := DefaultConfig(seed)
+		cfg.Nodes = 5
+		cfg.DropProb, cfg.DupProb, cfg.MaxDelayMs = 0.05, 0.05, 30
+		s := New(cfg)
+		r := s.rng
+		var props []proposal
+		for step := 0; step < 120 && s.Err == nil; step++ {
+			switch r.Intn(6) {
+			case 0:
+				s.Crash(s.IDs[r.Intn(len(s.IDs))])
+			case 1:
+				s.Restart(s.IDs[r.Intn(len(s.IDs))])
+			case 2:
+				perm := r.Perm(len(s.IDs))
+				var a, b []raft.NodeID
+				for i, p := range perm {
+					if i < 2 {
+						a = append(a, s.IDs[p])
+					} else {
+						b = append(b, s.IDs[p])
+					}
+				}
+				s.Partition(a, b)
+			case 3:
+				s.Heal()
+			default:
+				for _, id := range s.IDs { // propose on every self-believed leader
+					n := s.Nodes[id]
+					if n.Alive && n.Raft.Role() == raft.Leader {
+						d := fmt.Sprintf("s%d-%d-%d", seed, step, id)
+						if idx, term, err := s.Propose(id, []byte(d)); err == nil {
+							props = append(props, proposal{idx, term, d})
+						}
+					}
+				}
+			}
+			s.RunFor(int64(20 + r.Intn(300)))
+		}
+		if s.Err != nil {
+			t.Fatalf("seed %d: %v", seed, s.Err)
+		}
+		quiesce(t, s, seed)
+		for _, p := range props {
+			total++
+			if !committed(s, p) {
+				continue
+			}
+			acked++
+			for _, id := range s.IDs {
+				found := false
+				for _, d := range s.Applied(id) {
+					if string(d) == p.data {
+						found = true
+						break
+					}
+				}
+				if !found {
+					t.Fatalf("seed %d: committed %q (index %d term %d) missing on node %d", seed, p.data, p.index, p.term, id)
+				}
+			}
+		}
+		// Every node applied the same sequence.
+		ref := s.Applied(s.IDs[0])
+		for _, id := range s.IDs[1:] {
+			got := s.Applied(id)
+			if len(got) != len(ref) {
+				t.Fatalf("seed %d: node %d applied %d commands, node %d applied %d", seed, id, len(got), s.IDs[0], len(ref))
+			}
+			for i := range ref {
+				if string(got[i]) != string(ref[i]) {
+					t.Fatalf("seed %d: node %d command %d differs", seed, id, i)
+				}
+			}
+		}
+	}
+	t.Logf("30 seeds: %d proposals, %d committed, %d lost before commit (never acknowledged)", total, acked, total-acked)
+	if acked < 300 || total == acked {
+		t.Errorf("scenario too weak: total=%d acked=%d", total, acked)
+	}
+}
+
+// TestMinorityLeaderProposalsNeverCommit: an isolated old leader accepts
+// proposals into its log until CheckQuorum demotes it; none of them may ever
+// commit, and they are discarded after the partition heals.
+func TestMinorityLeaderProposalsNeverCommit(t *testing.T) {
+	for seed := int64(1); seed <= 30; seed++ {
+		cfg := DefaultConfig(seed)
+		cfg.Nodes = 5
+		s := New(cfg)
+		s.RunUntil(electedLeader(s), 5000)
+		old := s.Leader()
+		var other raft.NodeID
+		var majority []raft.NodeID
+		for _, id := range s.IDs {
+			if id == old {
+				continue
+			}
+			if other == raft.None {
+				other = id
+			} else {
+				majority = append(majority, id)
+			}
+		}
+		s.Partition([]raft.NodeID{old, other}, majority)
+		var minority []proposal
+		for i := 0; i < 5; i++ {
+			d := fmt.Sprintf("minority-%d-%d", seed, i)
+			idx, term, err := s.Propose(old, []byte(d))
+			if err != nil {
+				t.Fatalf("seed %d: old leader rejected proposal immediately: %v", seed, err)
+			}
+			minority = append(minority, proposal{idx, term, d})
+			s.RunFor(5)
+		}
+		s.RunUntil(func() bool {
+			for _, id := range majority {
+				if s.Nodes[id].Raft.Role() == raft.Leader {
+					return true
+				}
+			}
+			return false
+		}, 10000)
+		for _, id := range majority {
+			if s.Nodes[id].Raft.Role() == raft.Leader {
+				for i := 0; i < 5; i++ {
+					s.Propose(id, []byte(fmt.Sprintf("majority-%d-%d", seed, i)))
+					s.RunFor(10)
+				}
+			}
+		}
+		quiesce(t, s, seed)
+		for _, p := range minority {
+			if committed(s, p) {
+				t.Fatalf("seed %d: minority proposal %q committed", seed, p.data)
+			}
+			for _, id := range s.IDs {
+				for _, d := range s.Applied(id) {
+					if string(d) == p.data {
+						t.Fatalf("seed %d: node %d applied minority proposal", seed, id)
+					}
+				}
+			}
+		}
+		// The old leader converged to the majority's history (which may have
+		// lost an uncommitted proposal of its own to a leader change).
+		if a, b := len(s.Applied(old)), len(s.Applied(majority[0])); a != b || a == 0 {
+			t.Fatalf("seed %d: old leader applied %d commands, majority node %d", seed, a, b)
+		}
+	}
+}

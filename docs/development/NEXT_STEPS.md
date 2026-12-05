@@ -2,10 +2,11 @@
 
 ## Current milestone
 
-Milestone 8 complete (Raft elections, driver, simulator, `cmd/dkv-sim`).
-Next: milestone 9: replication and commit tests in the simulator (Figure 8
-scenario, current-term commit rule, partitions with divergent logs, stale and
-duplicated responses, follower conflict resolution).
+Milestone 9 complete (replication and commit tests). Next: milestone 10:
+file-backed durable Raft store (`internal/raftstore`). Hard state plus
+entries in checksummed WAL frames (`wal.KindRaft`), one frame and fsync per
+Ready, suffix truncation records, snapshot boundary, fail-closed recovery,
+crash tests with `vfs.Mem`, and the simulator running on the file store.
 
 Notes carried forward:
 

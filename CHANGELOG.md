@@ -38,6 +38,10 @@ versioning once a release is tagged; until then versions are `v0.1.0-dev`.
   `internal/raftstore` in-memory durable model, `internal/simulator`
   (deterministic discrete-event simulator with continuous safety invariants
   and JSONL traces) and `cmd/dkv-sim`.
+- Raft replication evidence: Figure 8 scenario with a mutation check,
+  divergent-follower repair, stale/duplicate response handling, bounded
+  append batches, and simulator tests that committed entries survive faults
+  while minority-leader proposals never commit.
 
 ### Fixed (found in review before commit)
 - Append rejections were ignored when a heartbeat re-issued the probe under a

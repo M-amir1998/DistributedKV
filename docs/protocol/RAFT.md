@@ -68,6 +68,23 @@ ticks, drawn from the seeded `Config.Rand`, so runs are reproducible. The
 heartbeat interval must be shorter than the election timeout. Granting a
 vote resets the election timer; rejecting does not.
 
+## Replication and commit evidence (milestone 9)
+
+Deterministic unit scenarios (`internal/raft/replication_test.go`):
+
+| Test | What it shows |
+|---|---|
+| `TestFigure8` | The paper's Figure 8. A term-4 leader stores an index-2/term-2 entry on 4 of 5 nodes but does **not** commit it. A later term-5 leader legally overwrites it, and no node ever applies the overwritten entry. **Mutation check:** with the current-term condition removed from `maybeCommit`, this test fails ("leader of term 4 committed an old-term entry by counting replicas") |
+| `TestFigure8CommitThroughCurrentTerm` | Once the term-4 no-op reaches a majority, index 2 commits indirectly, and the stale node can no longer win an election |
+| `TestDivergentFollowerConverges` | A follower with a long conflicting suffix from older terms is repaired in memory and in its durable log, and never applies the conflicting entries |
+| `TestStaleAppendDoesNotTruncate` | A delayed AppendEntries that covers a prefix does not truncate later matching entries. Only the covered range is acknowledged |
+| `TestStaleAndDuplicateResponses` | Old, duplicated, reordered and impossible acknowledgements never move `Match` backwards or inflate the commit index |
+| `TestDuplicateVoteResponsesCountOnce` | Duplicate vote responses count once |
+| `TestAppendBatchesBounded` | Append batches respect the entry and byte limits while a follower catches up |
+
+Simulator scenarios (`internal/simulator`): see
+[docs/testing/SIMULATOR.md](../testing/SIMULATOR.md).
+
 ## Known limitations
 
 * No PreVote. A node returning from a partition with a higher term forces the
