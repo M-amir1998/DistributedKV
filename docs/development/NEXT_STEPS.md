@@ -2,12 +2,19 @@
 
 ## Current milestone
 
-Milestone 7 complete (`engine.Open`, `internal/bench`, `cmd/dkv-bench`,
-docs/benchmarks/STANDALONE.md). Next: milestone 8 — Raft core
-(`internal/raft`), node driver (`internal/node`), in-memory durable model
-(`internal/raftstore`) and the deterministic simulator
-(`internal/simulator`) with election-safety tests and JSONL traces.
-Uncommitted M8 drafts may exist in those packages.
+Milestone 8 complete (Raft elections, driver, simulator, `cmd/dkv-sim`).
+Next: milestone 9: replication and commit tests in the simulator (Figure 8
+scenario, current-term commit rule, partitions with divergent logs, stale and
+duplicated responses, follower conflict resolution).
+
+Notes carried forward:
+
+* M13: followers do not answer `MsgHeartbeat`. With CheckQuorum, a leader
+  whose only live follower is mid-snapshot will step down. Make followers
+  reply (e.g. an AppResp with their commit index), or count snapshot
+  progress as activity.
+* M13: `recordingSM` restart with a snapshot must set its last index to the
+  snapshot index.
 
 ## Resume commands
 

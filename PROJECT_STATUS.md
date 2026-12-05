@@ -31,7 +31,7 @@ evidence, as listed).
 | 5 | SSTables and Bloom filter | IMPLEMENTED | every-byte flip corruption test, truncation, ordering/overlap validation, FuzzOpen + bloom FuzzDecode, no false negatives, measured FPR close to theory (docs/storage/SSTABLE.md) |
 | 6 | LSM manifest, flush and compaction | VALIDATED (crash model) | kill at all 1,169 mutating ops of a flush+compaction workload + torn-tail power loss, crash during recovery, 6-seed differential vs oracle with reopen/compaction, tombstone non-resurrection, fail-closed cases, race-clean |
 | 7 | Embedded API and standalone benchmark | IMPLEMENTED | `engine.Open` over the LSM; full engine contract suite run on both reference and LSM backends; `internal/bench` histogram/workload/runner tests; measured standalone baseline (docs/benchmarks/STANDALONE.md) |
-| 8 | Raft core + deterministic simulator | PLANNED | |
+| 8 | Raft core + deterministic simulator | VALIDATED (simulation: elections) | Raft unit tests (vote rules, durable vote before grant, step-down, CheckQuorum, recovered-state validation, snapshot-ack rule); driver ordering tests (persist before send/apply, failed save sends nothing); simulator: 100-seed election convergence, leader crash, minority partition, crash/restart durability, 40-seed random faults (347 terms, 881 commits, 0 violations), slow-network catch-up, byte-identical replay, negative invariant tests; race-clean. Snapshot/compaction paths unexercised until M13 |
 | 9 | Raft replication and commit | PLANNED | |
 | 10 | Durable Raft store | PLANNED | |
 | 11 | Replicated application and dedup | PLANNED | |

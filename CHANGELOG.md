@@ -32,3 +32,17 @@ versioning once a release is tagged; until then versions are `v0.1.0-dev`.
   runner, high-resolution Windows clock, results manifests) and
   `cmd/dkv-bench` standalone scenarios with a measured baseline in
   docs/benchmarks/STANDALONE.md.
+- `internal/raft` (independent Raft step machine: elections, replication with
+  the current-term commit rule, CheckQuorum, flow control, recovered-state
+  validation), `internal/node` driver (persist → send → apply → advance),
+  `internal/raftstore` in-memory durable model, `internal/simulator`
+  (deterministic discrete-event simulator with continuous safety invariants
+  and JSONL traces) and `cmd/dkv-sim`.
+
+### Fixed (found in review before commit)
+- Append rejections were ignored when a heartbeat re-issued the probe under a
+  new request ID, livelocking follower catch-up whenever the round trip
+  exceeded the heartbeat interval.
+- A follower whose log already contained a received snapshot point
+  acknowledged its whole log instead of the snapshot index, which could let
+  a leader count a divergent suffix toward a quorum.
