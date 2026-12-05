@@ -15,3 +15,6 @@ versioning once a release is tagged; until then versions are `v0.1.0-dev`.
 - `pkg/kv` contract, `internal/keyspace` namespaces, `internal/storage`
   store interface, `internal/refmodel` oracle and `pkg/engine` embedded API
   (Get/Put/Delete/CAS/WriteBatch/Scan).
+- `internal/codec` (CRC32C, bounded decoder, frames, batch encoding) and
+  `internal/wal` (segmented checksummed log with torn-tail vs corruption
+  classification, sticky fatal write/sync errors, offline inspection).

@@ -26,7 +26,7 @@ evidence, as listed).
 |---|---|---|---|
 | 1 | Environment and repo bootstrap | IMPLEMENTED | `go test ./...`, gofmt, vet, gitleaks |
 | 2 | Storage interfaces and reference model | IMPLEMENTED | `internal/vfs` crash-model tests, `storagetest` conformance + differential harness, `pkg/engine` contract tests (CAS concurrency, batches, scans) |
-| 3 | Binary codec and WAL | PLANNED | |
+| 3 | Binary codec and WAL | IMPLEMENTED | torn-tail at every byte, interior/last-frame CRC corruption, length bomb, header/kind checks, sticky write/sync failure, 50-seed crash replay, batch prefix rejection, 2 fuzz targets |
 | 4 | Ordered memtable | PLANNED | |
 | 5 | SSTables and Bloom filter | PLANNED | |
 | 6 | LSM manifest, flush and compaction | PLANNED | |

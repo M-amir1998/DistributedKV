@@ -2,8 +2,10 @@
 
 ## Current milestone
 
-Milestone 1 (bootstrap) complete locally. Next: milestone 2 â€” `internal/vfs`,
-key namespaces, engine contracts and the map-based reference model.
+Milestone 3 complete (codec frames, CRC32C, bounded decoder, atomic batch
+encoding, segmented WAL with torn-tail/corruption classification and inspect).
+Next: milestone 4 — ordered memtable (skip list, seeded levels, newest record
+per key, tombstones, iterators, concurrency).
 
 ## Resume commands
 
