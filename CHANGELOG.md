@@ -20,3 +20,6 @@ versioning once a release is tagged; until then versions are `v0.1.0-dev`.
   classification, sticky fatal write/sync errors, offline inspection).
 - `internal/memtable`: seeded skip list keeping the newest record per key,
   tombstones, atomic batch insertion, read-locked iterators, benchmarks.
+- `internal/bloom` (double-hashing filter, versioned, safe disable) and
+  `internal/sstable` (checksummed blocks, sparse index, validated footer,
+  ReadAt reader, iterator) with corruption and fuzz tests.

@@ -2,9 +2,10 @@
 
 ## Current milestone
 
-Milestone 4 complete (skip-list memtable). Next: milestone 5 � SSTable
-writer/reader (blocks + CRC, sparse index, footer validation, ReadAt reader,
-iterator) and independent Bloom filter with measured false-positive rate.
+Milestone 5 complete (SSTable + Bloom). Next: milestone 6 — `internal/lsm`:
+manifest (atomic replace), WAL per memtable, freeze/flush ordering, recovery
+(manifest → tables → replay WALs ≥ logNumber), size-tiered compaction with
+tombstone retention, k-way merge scans, crash failpoint tests vs refmodel.
 
 ## Resume commands
 

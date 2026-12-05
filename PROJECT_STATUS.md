@@ -1,0 +1,58 @@
+# Project status
+
+Repository: https://github.com/M-amir1998/DistributedKV
+Status: **development (v0.1.0-dev), educational, not production-ready.**
+
+Status vocabulary: `PLANNED` (not started), `EXPERIMENTAL` (code exists,
+partial evidence), `IMPLEMENTED` (code + unit tests), `VALIDATED` (code +
+tests of the claimed guarantee: crash/failpoint, simulator or multi-process
+evidence, as listed).
+
+## Environment (audited 2026-12-05)
+
+| Item | Value |
+|---|---|
+| OS | Windows 11 Pro (10.0.26300), 12 logical CPUs |
+| Go | go1.27.4 windows/amd64, `CGO_ENABLED=0` (no C toolchain) |
+| Race detector | Linux container `golang:1.27.4-bookworm` only |
+| Docker | 29.8.1 (Linux engine, ~7.6 GB memory) |
+| Jenkins | not installed locally — pipeline execution **pending** |
+| Secret scan | gitleaks v8.30.1 (container) |
+| Disk | ~37 GB free; project data budget kept well under 5 GB |
+
+## Milestones
+
+| # | Milestone | Status | Evidence |
+|---|---|---|---|
+| 1 | Environment and repo bootstrap | IMPLEMENTED | `go test ./...`, gofmt, vet, gitleaks |
+| 2 | Storage interfaces and reference model | IMPLEMENTED | `internal/vfs` crash-model tests, `storagetest` conformance + differential harness, `pkg/engine` contract tests (CAS concurrency, batches, scans) |
+| 3 | Binary codec and WAL | IMPLEMENTED | torn-tail at every byte, interior/last-frame CRC corruption, length bomb, header/kind checks, sticky write/sync failure, 50-seed crash replay, batch prefix rejection, 2 fuzz targets |
+| 4 | Ordered memtable | IMPLEMENTED | 5-seed differential vs sorted map, SeekGE lower-bound probes, seeded structure determinism, no-aliasing, batch atomicity under concurrent iterators; race-clean in Linux container |
+| 5 | SSTables and Bloom filter | IMPLEMENTED | every-byte flip corruption test, truncation, ordering/overlap validation, FuzzOpen + bloom FuzzDecode, no false negatives, measured FPR close to theory (docs/storage/SSTABLE.md) |
+| 6 | LSM manifest, flush and compaction | PLANNED | |
+| 7 | Embedded API and standalone benchmark | PLANNED | |
+| 8 | Raft core + deterministic simulator | PLANNED | |
+| 9 | Raft replication and commit | PLANNED | |
+| 10 | Durable Raft store | PLANNED | |
+| 11 | Replicated application and dedup | PLANNED | |
+| 12 | Linearizable reads and transport | PLANNED | |
+| 13 | Snapshots and catch-up | PLANNED | |
+| 14 | Fault injection and history checking | PLANNED | |
+| 15 | Telemetry, limits and security | PLANNED | |
+| 16 | Deployment and Jenkins | PLANNED | |
+| 17 | Measured benchmarks and graphics | PLANNED | |
+| 18 | Documentation and verified release | PLANNED | |
+
+## Last verified
+
+* Local build/test: see `docs/development/NEXT_STEPS.md`.
+* Race detector: `scripts/ci/race-docker.sh ./...` clean at milestone 4
+  (golang:1.27.4-bookworm, linux/amd64).
+* Last pushed SHA: recorded after each push in `NEXT_STEPS.md`.
+
+## Known limitations
+
+* No race-detector run on native Windows (cgo unavailable); Linux container
+  runs are reported separately.
+* Directory fsync is a no-op on Windows; crash-durability of renames on NTFS
+  relies on the OS and is not validated by power-loss tests.
