@@ -42,6 +42,10 @@ versioning once a release is tagged; until then versions are `v0.1.0-dev`.
   divergent-follower repair, stale/duplicate response handling, bounded
   append batches, and simulator tests that committed entries survive faults
   while minority-leader proposals never commit.
+- `raftstore.FileStore`: durable Raft hard state, entries and snapshot
+  boundary in checksummed `KindRaft` segments (one frame + fsync per save,
+  checkpoint rotation, fail-closed recovery). The simulator can run every
+  node on it with power-loss crashes and kills during persistence.
 
 ### Fixed (found in review before commit)
 - Append rejections were ignored when a heartbeat re-issued the probe under a

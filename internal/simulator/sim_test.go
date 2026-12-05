@@ -337,6 +337,7 @@ func quiesce(t *testing.T, s *Sim, seed int64) {
 	t.Helper()
 	s.Heal()
 	s.SetNetwork(1, 8, 0, 0)
+	s.cfg.SaveCrashProb = 0
 	for _, id := range s.IDs {
 		s.Restart(id)
 	}
@@ -354,8 +355,93 @@ func quiesce(t *testing.T, s *Sim, seed int64) {
 		return true
 	}, 30000)
 	if !ok || s.Err != nil {
+		for _, id := range s.IDs {
+			n := s.Nodes[id]
+			if n.Raft != nil {
+				t.Logf("node %d alive=%v status=%+v", id, n.Alive, n.Raft.Status())
+			}
+		}
 		t.Fatalf("seed %d: cluster did not converge (err=%v)", seed, s.Err)
 	}
+}
+
+// commitWorkload runs crashes, restarts, random 2/3 partitions, heals and
+// proposals on every self-believed leader, then quiesces and checks that
+// every committed proposal is applied, identically, by every node.
+func commitWorkload(t *testing.T, cfg Config, steps int) (total, acked int, s *Sim) {
+	t.Helper()
+	seed := cfg.Seed
+	s = New(cfg)
+	r := s.rng
+	var props []proposal
+	for step := 0; step < steps && s.Err == nil; step++ {
+		switch r.Intn(6) {
+		case 0:
+			s.Crash(s.IDs[r.Intn(len(s.IDs))])
+		case 1:
+			s.Restart(s.IDs[r.Intn(len(s.IDs))])
+		case 2:
+			perm := r.Perm(len(s.IDs))
+			var a, b []raft.NodeID
+			for i, p := range perm {
+				if i < 2 {
+					a = append(a, s.IDs[p])
+				} else {
+					b = append(b, s.IDs[p])
+				}
+			}
+			s.Partition(a, b)
+		case 3:
+			s.Heal()
+		default:
+			for _, id := range s.IDs { // propose on every self-believed leader
+				n := s.Nodes[id]
+				if n.Alive && n.Raft.Role() == raft.Leader {
+					d := fmt.Sprintf("s%d-%d-%d", seed, step, id)
+					if idx, term, err := s.Propose(id, []byte(d)); err == nil {
+						props = append(props, proposal{idx, term, d})
+					}
+				}
+			}
+		}
+		s.RunFor(int64(20 + r.Intn(300)))
+	}
+	if s.Err != nil {
+		t.Fatalf("seed %d: %v", seed, s.Err)
+	}
+	quiesce(t, s, seed)
+	for _, p := range props {
+		total++
+		if !committed(s, p) {
+			continue
+		}
+		acked++
+		for _, id := range s.IDs {
+			found := false
+			for _, d := range s.Applied(id) {
+				if string(d) == p.data {
+					found = true
+					break
+				}
+			}
+			if !found {
+				t.Fatalf("seed %d: committed %q (index %d term %d) missing on node %d", seed, p.data, p.index, p.term, id)
+			}
+		}
+	}
+	ref := s.Applied(s.IDs[0])
+	for _, id := range s.IDs[1:] {
+		got := s.Applied(id)
+		if len(got) != len(ref) {
+			t.Fatalf("seed %d: node %d applied %d commands, node %d applied %d", seed, id, len(got), s.IDs[0], len(ref))
+		}
+		for i := range ref {
+			if string(got[i]) != string(ref[i]) {
+				t.Fatalf("seed %d: node %d command %d differs", seed, id, i)
+			}
+		}
+	}
+	return total, acked, s
 }
 
 // TestCommittedEntriesSurviveFaults: every proposal that committed (was
@@ -367,81 +453,32 @@ func TestCommittedEntriesSurviveFaults(t *testing.T) {
 		cfg := DefaultConfig(seed)
 		cfg.Nodes = 5
 		cfg.DropProb, cfg.DupProb, cfg.MaxDelayMs = 0.05, 0.05, 30
-		s := New(cfg)
-		r := s.rng
-		var props []proposal
-		for step := 0; step < 120 && s.Err == nil; step++ {
-			switch r.Intn(6) {
-			case 0:
-				s.Crash(s.IDs[r.Intn(len(s.IDs))])
-			case 1:
-				s.Restart(s.IDs[r.Intn(len(s.IDs))])
-			case 2:
-				perm := r.Perm(len(s.IDs))
-				var a, b []raft.NodeID
-				for i, p := range perm {
-					if i < 2 {
-						a = append(a, s.IDs[p])
-					} else {
-						b = append(b, s.IDs[p])
-					}
-				}
-				s.Partition(a, b)
-			case 3:
-				s.Heal()
-			default:
-				for _, id := range s.IDs { // propose on every self-believed leader
-					n := s.Nodes[id]
-					if n.Alive && n.Raft.Role() == raft.Leader {
-						d := fmt.Sprintf("s%d-%d-%d", seed, step, id)
-						if idx, term, err := s.Propose(id, []byte(d)); err == nil {
-							props = append(props, proposal{idx, term, d})
-						}
-					}
-				}
-			}
-			s.RunFor(int64(20 + r.Intn(300)))
-		}
-		if s.Err != nil {
-			t.Fatalf("seed %d: %v", seed, s.Err)
-		}
-		quiesce(t, s, seed)
-		for _, p := range props {
-			total++
-			if !committed(s, p) {
-				continue
-			}
-			acked++
-			for _, id := range s.IDs {
-				found := false
-				for _, d := range s.Applied(id) {
-					if string(d) == p.data {
-						found = true
-						break
-					}
-				}
-				if !found {
-					t.Fatalf("seed %d: committed %q (index %d term %d) missing on node %d", seed, p.data, p.index, p.term, id)
-				}
-			}
-		}
-		// Every node applied the same sequence.
-		ref := s.Applied(s.IDs[0])
-		for _, id := range s.IDs[1:] {
-			got := s.Applied(id)
-			if len(got) != len(ref) {
-				t.Fatalf("seed %d: node %d applied %d commands, node %d applied %d", seed, id, len(got), s.IDs[0], len(ref))
-			}
-			for i := range ref {
-				if string(got[i]) != string(ref[i]) {
-					t.Fatalf("seed %d: node %d command %d differs", seed, id, i)
-				}
-			}
-		}
+		tt, a, _ := commitWorkload(t, cfg, 120)
+		total, acked = total+tt, acked+a
 	}
 	t.Logf("30 seeds: %d proposals, %d committed, %d lost before commit (never acknowledged)", total, acked, total-acked)
 	if acked < 300 || total == acked {
 		t.Errorf("scenario too weak: total=%d acked=%d", total, acked)
+	}
+}
+
+// TestFileStoreClusterSurvivesPowerLoss runs the same workload with every
+// node on the file-backed raftstore (crash-model filesystem, small segments
+// so checkpoints happen), crashes modelled as power loss with torn tails,
+// and some crashes injected part-way through a persistence call.
+func TestFileStoreClusterSurvivesPowerLoss(t *testing.T) {
+	total, acked, kills := 0, 0, 0
+	for seed := int64(1); seed <= 20; seed++ {
+		cfg := DefaultConfig(seed)
+		cfg.Nodes = 5
+		cfg.DropProb, cfg.DupProb, cfg.MaxDelayMs = 0.05, 0.05, 30
+		cfg.FileStore, cfg.SegmentBytes, cfg.SaveCrashProb = true, 2048, 0.01
+		tt, a, s := commitWorkload(t, cfg, 120)
+		total, acked, kills = total+tt, acked+a, kills+s.Trace.Count("killed-during-save")
+	}
+	t.Logf("20 seeds (file store): %d proposals, %d committed, %d kills during persistence", total, acked, kills)
+	if acked < 200 || kills < 20 {
+		t.Errorf("scenario too weak: acked=%d kills=%d", acked, kills)
 	}
 }
 

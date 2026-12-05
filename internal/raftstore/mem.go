@@ -1,6 +1,6 @@
 // Package raftstore persists Raft consensus state: the hard state (term,
 // vote, commit), the log entries and the snapshot boundary. It is separate
-// from the storage-engine WAL. Milestone 10 adds the file-backed store.
+// from the storage-engine WAL (see docs/protocol/RAFTSTORE.md).
 package raftstore
 
 import (

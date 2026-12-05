@@ -2,11 +2,12 @@
 
 ## Current milestone
 
-Milestone 9 complete (replication and commit tests). Next: milestone 10:
-file-backed durable Raft store (`internal/raftstore`). Hard state plus
-entries in checksummed WAL frames (`wal.KindRaft`), one frame and fsync per
-Ready, suffix truncation records, snapshot boundary, fail-closed recovery,
-crash tests with `vfs.Mem`, and the simulator running on the file store.
+Milestone 10 complete (`raftstore.FileStore`). Next: milestone 11:
+replicated state machine over the LSM engine. Command encoding (put,
+delete, CAS, batch) with client session (clientID, seq) dedup, applied index
+stored atomically with each applied batch (engine seq = Raft index), noop
+handling, deterministic results, restart from the durable applied index, and
+simulator tests on a real engine per node.
 
 Notes carried forward:
 

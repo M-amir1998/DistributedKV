@@ -20,6 +20,7 @@ import (
 	"github.com/M-amir1998/DistributedKV/internal/node"
 	"github.com/M-amir1998/DistributedKV/internal/raft"
 	"github.com/M-amir1998/DistributedKV/internal/raftstore"
+	"github.com/M-amir1998/DistributedKV/internal/vfs"
 )
 
 // Config parameterizes a simulation.
@@ -38,6 +39,24 @@ type Config struct {
 	// NewStateMachine builds a node's state machine; nil uses a recording
 	// machine that keeps applied entries in memory (volatile).
 	NewStateMachine func(id raft.NodeID) StateMachine
+	// FileStore runs every node on the real file-backed raftstore over an
+	// in-memory crash-model filesystem; a crash is then a power loss that
+	// discards unsynced bytes (with torn tails). False uses MemStore.
+	FileStore bool
+	// SegmentBytes for FileStore mode (small values exercise checkpoints).
+	SegmentBytes int64
+	// SaveCrashProb (FileStore mode) kills the node part-way through a
+	// persistence call with this probability: the filesystem fails from a
+	// random operation onwards, the node stops, and power loss keeps a
+	// random prefix of the unsynced bytes.
+	SaveCrashProb float64
+}
+
+// DurableStore is the durable Raft state of a simulated node.
+type DurableStore interface {
+	node.LogStore
+	InitialState() raft.InitialState
+	HardState() raft.HardState
 }
 
 // StateMachine is a simulated application. DurableApplied reports the index
@@ -95,7 +114,9 @@ func (q *eventQueue) Pop() any {
 type Node struct {
 	ID          raft.NodeID
 	Raft        *raft.Raft
-	Store       *raftstore.MemStore
+	Store       DurableStore
+	fs          *vfs.Mem
+	file        *raftstore.FileStore
 	SM          StateMachine
 	Alive       bool
 	Incarnation int
@@ -129,7 +150,12 @@ func New(cfg Config) *Sim {
 	for i := 1; i <= cfg.Nodes; i++ {
 		id := raft.NodeID(i)
 		s.IDs = append(s.IDs, id)
-		n := &Node{ID: id, Store: raftstore.NewMem()}
+		n := &Node{ID: id}
+		if cfg.FileStore {
+			n.fs = vfs.NewMem()
+		} else {
+			n.Store = raftstore.NewMem()
+		}
 		if cfg.NewStateMachine != nil {
 			n.SM = cfg.NewStateMachine(id)
 		} else {
@@ -145,6 +171,15 @@ func New(cfg Config) *Sim {
 
 func (s *Sim) start(id raft.NodeID) {
 	n := s.Nodes[id]
+	if n.fs != nil {
+		n.fs.Revive()
+		fst, err := raftstore.Open(raftstore.Options{FS: n.fs, Dir: "/raft", SegmentBytes: s.cfg.SegmentBytes})
+		if err != nil {
+			s.fail(fmt.Errorf("node %d: open raft store: %w", id, err))
+			return
+		}
+		n.file, n.Store = fst, fst
+	}
 	st := n.Store.InitialState()
 	applied := max(n.SM.DurableApplied(), st.Snapshot.Index)
 	r, err := raft.New(raft.Config{
@@ -368,6 +403,10 @@ func (s *Sim) Crash(id raft.NodeID) {
 	n.Alive = false
 	n.Incarnation++
 	n.SM.Crash()
+	if n.fs != nil {
+		n.fs.Crash(vfs.CrashOptions{TornTail: true, Rand: rand.New(rand.NewSource(s.rng.Int63()))})
+		n.file, n.Store = nil, nil
+	}
 	s.Trace.add(s.Now, "crash", id, n.Raft.Term(), 0, "")
 }
 
@@ -394,11 +433,25 @@ func hashData(b []byte) uint64 {
 type checkedStore struct {
 	s     *Sim
 	id    raft.NodeID
-	inner *raftstore.MemStore
+	inner DurableStore
 }
 
 func (c *checkedStore) Save(hs *raft.HardState, ents []raft.Entry, snap *raft.SnapshotMeta) error {
-	if err := c.inner.Save(hs, ents, snap); err != nil {
+	n := c.s.Nodes[c.id]
+	killed := false
+	if n.fs != nil && c.s.cfg.SaveCrashProb > 0 && c.s.rng.Float64() < c.s.cfg.SaveCrashProb {
+		n.fs.KillAfter(1 + c.s.rng.Intn(3))
+		killed = true
+	}
+	err := c.inner.Save(hs, ents, snap)
+	if killed {
+		n.fs.Revive()
+		if err != nil {
+			c.s.Trace.add(c.s.Now, "killed-during-save", c.id, 0, 0, "")
+			return err // the driver stops the node; Crash models power loss
+		}
+	}
+	if err != nil {
 		c.s.fail(fmt.Errorf("node %d durable state: %w", c.id, err))
 		return err
 	}
