@@ -118,3 +118,21 @@ func CheckSeq(last, seq uint64) error {
 	}
 	return nil
 }
+
+// Iterator walks records in ascending key order. Implementations are not
+// safe for concurrent use. Record slices returned by Record are valid only
+// until the next call to Next, SeekGE or Close; callers copy what they keep.
+type Iterator interface {
+	// SeekGE positions the iterator at the first key >= key (nil = first).
+	SeekGE(key []byte)
+	// Valid reports whether the iterator is positioned at a record.
+	Valid() bool
+	// Next advances to the next key.
+	Next()
+	// Record returns the current record (including tombstones).
+	Record() Record
+	// Err returns the first error encountered.
+	Err() error
+	// Close releases resources (locks, file references).
+	Close() error
+}

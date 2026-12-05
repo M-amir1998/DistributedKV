@@ -27,7 +27,7 @@ evidence, as listed).
 | 1 | Environment and repo bootstrap | IMPLEMENTED | `go test ./...`, gofmt, vet, gitleaks |
 | 2 | Storage interfaces and reference model | IMPLEMENTED | `internal/vfs` crash-model tests, `storagetest` conformance + differential harness, `pkg/engine` contract tests (CAS concurrency, batches, scans) |
 | 3 | Binary codec and WAL | IMPLEMENTED | torn-tail at every byte, interior/last-frame CRC corruption, length bomb, header/kind checks, sticky write/sync failure, 50-seed crash replay, batch prefix rejection, 2 fuzz targets |
-| 4 | Ordered memtable | PLANNED | |
+| 4 | Ordered memtable | IMPLEMENTED | 5-seed differential vs sorted map, SeekGE lower-bound probes, seeded structure determinism, no-aliasing, batch atomicity under concurrent iterators; race-clean in Linux container |
 | 5 | SSTables and Bloom filter | PLANNED | |
 | 6 | LSM manifest, flush and compaction | PLANNED | |
 | 7 | Embedded API and standalone benchmark | PLANNED | |
@@ -46,6 +46,8 @@ evidence, as listed).
 ## Last verified
 
 * Local build/test: see `docs/development/NEXT_STEPS.md`.
+* Race detector: `scripts/ci/race-docker.sh ./...` clean at milestone 4
+  (golang:1.27.4-bookworm, linux/amd64).
 * Last pushed SHA: recorded after each push in `NEXT_STEPS.md`.
 
 ## Known limitations

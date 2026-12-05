@@ -2,10 +2,9 @@
 
 ## Current milestone
 
-Milestone 3 complete (codec frames, CRC32C, bounded decoder, atomic batch
-encoding, segmented WAL with torn-tail/corruption classification and inspect).
-Next: milestone 4 — ordered memtable (skip list, seeded levels, newest record
-per key, tombstones, iterators, concurrency).
+Milestone 4 complete (skip-list memtable). Next: milestone 5 — SSTable
+writer/reader (blocks + CRC, sparse index, footer validation, ReadAt reader,
+iterator) and independent Bloom filter with measured false-positive rate.
 
 ## Resume commands
 

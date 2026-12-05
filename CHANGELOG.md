@@ -18,3 +18,5 @@ versioning once a release is tagged; until then versions are `v0.1.0-dev`.
 - `internal/codec` (CRC32C, bounded decoder, frames, batch encoding) and
   `internal/wal` (segmented checksummed log with torn-tail vs corruption
   classification, sticky fatal write/sync errors, offline inspection).
+- `internal/memtable`: seeded skip list keeping the newest record per key,
+  tombstones, atomic batch insertion, read-locked iterators, benchmarks.
