@@ -1,0 +1,2540 @@
+[
+  {
+    "scenario": "sync",
+    "params": {
+      "concurrency": 1,
+      "mix": "write-only",
+      "sync": "always"
+    },
+    "trial": 1,
+    "result": {
+      "ops": 9252,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 1850.4,
+      "outcomes": {
+        "ok": 9252
+      },
+      "latency": {
+        "count": 9252,
+        "mean_us": 538.19,
+        "min_us": 194,
+        "p50_us": 425.98,
+        "p95_us": 1048.58,
+        "p99_us": 2686.98,
+        "p999_us": 7077.89,
+        "max_us": 104358.2
+      },
+      "per_kind": {
+        "write": {
+          "count": 9252,
+          "mean_us": 538.19,
+          "min_us": 194,
+          "p50_us": 425.98,
+          "p95_us": 1048.58,
+          "p99_us": 2686.98,
+          "p999_us": 7077.89,
+          "max_us": 104358.2
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.03,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "sync",
+    "params": {
+      "concurrency": 1,
+      "mix": "write-only",
+      "sync": "always"
+    },
+    "trial": 2,
+    "result": {
+      "ops": 13700,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 2740,
+      "outcomes": {
+        "ok": 13700
+      },
+      "latency": {
+        "count": 13700,
+        "mean_us": 363.64,
+        "min_us": 182.3,
+        "p50_us": 278.53,
+        "p95_us": 802.82,
+        "p99_us": 1114.11,
+        "p999_us": 2686.98,
+        "max_us": 9849.6
+      },
+      "per_kind": {
+        "write": {
+          "count": 13700,
+          "mean_us": 363.64,
+          "min_us": 182.3,
+          "p50_us": 278.53,
+          "p95_us": 802.82,
+          "p99_us": 1114.11,
+          "p999_us": 2686.98,
+          "max_us": 9849.6
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.04,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "sync",
+    "params": {
+      "concurrency": 1,
+      "mix": "write-only",
+      "sync": "always"
+    },
+    "trial": 3,
+    "result": {
+      "ops": 20119,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 4023.8,
+      "outcomes": {
+        "ok": 20119
+      },
+      "latency": {
+        "count": 20119,
+        "mean_us": 247.92,
+        "min_us": 178.2,
+        "p50_us": 204.8,
+        "p95_us": 425.98,
+        "p99_us": 737.28,
+        "p999_us": 2621.44,
+        "max_us": 9357.8
+      },
+      "per_kind": {
+        "write": {
+          "count": 20119,
+          "mean_us": 247.92,
+          "min_us": 178.2,
+          "p50_us": 204.8,
+          "p95_us": 425.98,
+          "p99_us": 737.28,
+          "p999_us": 2621.44,
+          "max_us": 9357.8
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.04,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "sync",
+    "params": {
+      "concurrency": 4,
+      "mix": "write-only",
+      "sync": "always"
+    },
+    "trial": 1,
+    "result": {
+      "ops": 20738,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 4147.6,
+      "outcomes": {
+        "ok": 20738
+      },
+      "latency": {
+        "count": 20738,
+        "mean_us": 963.56,
+        "min_us": 183.9,
+        "p50_us": 983.04,
+        "p95_us": 2031.62,
+        "p99_us": 3145.73,
+        "p999_us": 9961.47,
+        "max_us": 22448.3
+      },
+      "per_kind": {
+        "write": {
+          "count": 20738,
+          "mean_us": 963.56,
+          "min_us": 183.9,
+          "p50_us": 983.04,
+          "p95_us": 2031.62,
+          "p99_us": 3145.73,
+          "p999_us": 9961.47,
+          "max_us": 22448.3
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.04,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "sync",
+    "params": {
+      "concurrency": 4,
+      "mix": "write-only",
+      "sync": "always"
+    },
+    "trial": 2,
+    "result": {
+      "ops": 15586,
+      "elapsed_ns": 4999407600,
+      "throughput_ops_per_s": 3117.569369618913,
+      "outcomes": {
+        "ok": 15586
+      },
+      "latency": {
+        "count": 15586,
+        "mean_us": 1279.85,
+        "min_us": 183.7,
+        "p50_us": 1343.49,
+        "p95_us": 2490.37,
+        "p99_us": 4587.52,
+        "p999_us": 11272.19,
+        "max_us": 43768.6
+      },
+      "per_kind": {
+        "write": {
+          "count": 15586,
+          "mean_us": 1279.85,
+          "min_us": 183.7,
+          "p50_us": 1343.49,
+          "p95_us": 2490.37,
+          "p99_us": 4587.52,
+          "p999_us": 11272.19,
+          "max_us": 43768.6
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.04,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "sync",
+    "params": {
+      "concurrency": 4,
+      "mix": "write-only",
+      "sync": "always"
+    },
+    "trial": 3,
+    "result": {
+      "ops": 14703,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 2940.6,
+      "outcomes": {
+        "ok": 14703
+      },
+      "latency": {
+        "count": 14703,
+        "mean_us": 1358.89,
+        "min_us": 184.8,
+        "p50_us": 1376.26,
+        "p95_us": 2621.44,
+        "p99_us": 6684.67,
+        "p999_us": 15204.35,
+        "max_us": 30070.6
+      },
+      "per_kind": {
+        "write": {
+          "count": 14703,
+          "mean_us": 1358.89,
+          "min_us": 184.8,
+          "p50_us": 1376.26,
+          "p95_us": 2621.44,
+          "p99_us": 6684.67,
+          "p999_us": 15204.35,
+          "max_us": 30070.6
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.04,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "sync",
+    "params": {
+      "concurrency": 16,
+      "mix": "write-only",
+      "sync": "always"
+    },
+    "trial": 1,
+    "result": {
+      "ops": 5197,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 1039.4,
+      "outcomes": {
+        "ok": 5197
+      },
+      "latency": {
+        "count": 5197,
+        "mean_us": 15389.87,
+        "min_us": 296.1,
+        "p50_us": 7733.25,
+        "p95_us": 56623.1,
+        "p99_us": 119537.66,
+        "p999_us": 192937.98,
+        "max_us": 214610.4
+      },
+      "per_kind": {
+        "write": {
+          "count": 5197,
+          "mean_us": 15389.87,
+          "min_us": 296.1,
+          "p50_us": 7733.25,
+          "p95_us": 56623.1,
+          "p99_us": 119537.66,
+          "p999_us": 192937.98,
+          "max_us": 214610.4
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.03,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "sync",
+    "params": {
+      "concurrency": 16,
+      "mix": "write-only",
+      "sync": "always"
+    },
+    "trial": 2,
+    "result": {
+      "ops": 5363,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 1072.6,
+      "outcomes": {
+        "ok": 5363
+      },
+      "latency": {
+        "count": 5363,
+        "mean_us": 14996.61,
+        "min_us": 417.9,
+        "p50_us": 7471.1,
+        "p95_us": 55574.53,
+        "p99_us": 88080.38,
+        "p999_us": 102760.45,
+        "max_us": 106375.7
+      },
+      "per_kind": {
+        "write": {
+          "count": 5363,
+          "mean_us": 14996.61,
+          "min_us": 417.9,
+          "p50_us": 7471.1,
+          "p95_us": 55574.53,
+          "p99_us": 88080.38,
+          "p999_us": 102760.45,
+          "max_us": 106375.7
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.02,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "sync",
+    "params": {
+      "concurrency": 16,
+      "mix": "write-only",
+      "sync": "always"
+    },
+    "trial": 3,
+    "result": {
+      "ops": 6139,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 1227.8,
+      "outcomes": {
+        "ok": 6139
+      },
+      "latency": {
+        "count": 6139,
+        "mean_us": 13027.08,
+        "min_us": 2557.4,
+        "p50_us": 7340.03,
+        "p95_us": 38797.31,
+        "p99_us": 90177.54,
+        "p999_us": 142606.34,
+        "max_us": 155228.9
+      },
+      "per_kind": {
+        "write": {
+          "count": 6139,
+          "mean_us": 13027.08,
+          "min_us": 2557.4,
+          "p50_us": 7340.03,
+          "p95_us": 38797.31,
+          "p99_us": 90177.54,
+          "p999_us": 142606.34,
+          "max_us": 155228.9
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.02,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "sync",
+    "params": {
+      "concurrency": 1,
+      "mix": "write-only",
+      "sync": "none"
+    },
+    "trial": 1,
+    "result": {
+      "ops": 280981,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 56196.2,
+      "outcomes": {
+        "ok": 280981
+      },
+      "latency": {
+        "count": 280981,
+        "mean_us": 17.25,
+        "min_us": 2.9,
+        "p50_us": 10.75,
+        "p95_us": 24.58,
+        "p99_us": 88.06,
+        "p999_us": 622.59,
+        "max_us": 61251.9
+      },
+      "per_kind": {
+        "write": {
+          "count": 280981,
+          "mean_us": 17.25,
+          "min_us": 2.9,
+          "p50_us": 10.75,
+          "p95_us": 24.58,
+          "p99_us": 88.06,
+          "p999_us": 622.59,
+          "max_us": 61251.9
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.06,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "sync",
+    "params": {
+      "concurrency": 1,
+      "mix": "write-only",
+      "sync": "none"
+    },
+    "trial": 2,
+    "result": {
+      "ops": 556153,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 111230.6,
+      "outcomes": {
+        "ok": 556153
+      },
+      "latency": {
+        "count": 556153,
+        "mean_us": 8.73,
+        "min_us": 2.9,
+        "p50_us": 5.63,
+        "p95_us": 16.9,
+        "p99_us": 53.25,
+        "p999_us": 192.51,
+        "max_us": 40860.2
+      },
+      "per_kind": {
+        "write": {
+          "count": 556153,
+          "mean_us": 8.73,
+          "min_us": 2.9,
+          "p50_us": 5.63,
+          "p95_us": 16.9,
+          "p99_us": 53.25,
+          "p999_us": 192.51,
+          "max_us": 40860.2
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.06,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "sync",
+    "params": {
+      "concurrency": 1,
+      "mix": "write-only",
+      "sync": "none"
+    },
+    "trial": 3,
+    "result": {
+      "ops": 384973,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 76994.6,
+      "outcomes": {
+        "ok": 384973
+      },
+      "latency": {
+        "count": 384973,
+        "mean_us": 12.65,
+        "min_us": 2.9,
+        "p50_us": 8.06,
+        "p95_us": 19.45,
+        "p99_us": 67.58,
+        "p999_us": 278.53,
+        "max_us": 126355.9
+      },
+      "per_kind": {
+        "write": {
+          "count": 384973,
+          "mean_us": 12.65,
+          "min_us": 2.9,
+          "p50_us": 8.06,
+          "p95_us": 19.45,
+          "p99_us": 67.58,
+          "p999_us": 278.53,
+          "max_us": 126355.9
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.06,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "sync",
+    "params": {
+      "concurrency": 4,
+      "mix": "write-only",
+      "sync": "none"
+    },
+    "trial": 1,
+    "result": {
+      "ops": 298053,
+      "elapsed_ns": 4999804600,
+      "throughput_ops_per_s": 59612.929673291634,
+      "outcomes": {
+        "ok": 298053
+      },
+      "latency": {
+        "count": 298053,
+        "mean_us": 66.55,
+        "min_us": 3.3,
+        "p50_us": 13.82,
+        "p95_us": 245.76,
+        "p99_us": 540.67,
+        "p999_us": 1736.7,
+        "max_us": 7637.8
+      },
+      "per_kind": {
+        "write": {
+          "count": 298053,
+          "mean_us": 66.55,
+          "min_us": 3.3,
+          "p50_us": 13.82,
+          "p95_us": 245.76,
+          "p99_us": 540.67,
+          "p999_us": 1736.7,
+          "max_us": 7637.8
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.06,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "sync",
+    "params": {
+      "concurrency": 4,
+      "mix": "write-only",
+      "sync": "none"
+    },
+    "trial": 2,
+    "result": {
+      "ops": 277447,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 55489.4,
+      "outcomes": {
+        "ok": 277447
+      },
+      "latency": {
+        "count": 277447,
+        "mean_us": 71.57,
+        "min_us": 3.4,
+        "p50_us": 14.34,
+        "p95_us": 258.05,
+        "p99_us": 540.67,
+        "p999_us": 2064.38,
+        "max_us": 61790.5
+      },
+      "per_kind": {
+        "write": {
+          "count": 277447,
+          "mean_us": 71.57,
+          "min_us": 3.4,
+          "p50_us": 14.34,
+          "p95_us": 258.05,
+          "p99_us": 540.67,
+          "p999_us": 2064.38,
+          "max_us": 61790.5
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.06,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "sync",
+    "params": {
+      "concurrency": 4,
+      "mix": "write-only",
+      "sync": "none"
+    },
+    "trial": 3,
+    "result": {
+      "ops": 255523,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 51104.6,
+      "outcomes": {
+        "ok": 255523
+      },
+      "latency": {
+        "count": 255523,
+        "mean_us": 77.62,
+        "min_us": 3.1,
+        "p50_us": 13.82,
+        "p95_us": 237.57,
+        "p99_us": 557.05,
+        "p999_us": 6422.53,
+        "max_us": 136545.1
+      },
+      "per_kind": {
+        "write": {
+          "count": 255523,
+          "mean_us": 77.62,
+          "min_us": 3.1,
+          "p50_us": 13.82,
+          "p95_us": 237.57,
+          "p99_us": 557.05,
+          "p999_us": 6422.53,
+          "max_us": 136545.1
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.06,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "sync",
+    "params": {
+      "concurrency": 16,
+      "mix": "write-only",
+      "sync": "none"
+    },
+    "trial": 1,
+    "result": {
+      "ops": 255580,
+      "elapsed_ns": 4999507500,
+      "throughput_ops_per_s": 51121.035421989065,
+      "outcomes": {
+        "ok": 255580
+      },
+      "latency": {
+        "count": 255580,
+        "mean_us": 312.23,
+        "min_us": 3.1,
+        "p50_us": 15.1,
+        "p95_us": 1179.65,
+        "p99_us": 2555.9,
+        "p999_us": 13631.49,
+        "max_us": 142783
+      },
+      "per_kind": {
+        "write": {
+          "count": 255580,
+          "mean_us": 312.23,
+          "min_us": 3.1,
+          "p50_us": 15.1,
+          "p95_us": 1179.65,
+          "p99_us": 2555.9,
+          "p999_us": 13631.49,
+          "max_us": 142783
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.06,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "sync",
+    "params": {
+      "concurrency": 16,
+      "mix": "write-only",
+      "sync": "none"
+    },
+    "trial": 2,
+    "result": {
+      "ops": 132257,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 26451.4,
+      "outcomes": {
+        "ok": 132257
+      },
+      "latency": {
+        "count": 132257,
+        "mean_us": 604.28,
+        "min_us": 4.9,
+        "p50_us": 12.54,
+        "p95_us": 2097.15,
+        "p99_us": 14417.92,
+        "p999_us": 66060.29,
+        "max_us": 221429.2
+      },
+      "per_kind": {
+        "write": {
+          "count": 132257,
+          "mean_us": 604.28,
+          "min_us": 4.9,
+          "p50_us": 12.54,
+          "p95_us": 2097.15,
+          "p99_us": 14417.92,
+          "p999_us": 66060.29,
+          "max_us": 221429.2
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.05,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "sync",
+    "params": {
+      "concurrency": 16,
+      "mix": "write-only",
+      "sync": "none"
+    },
+    "trial": 3,
+    "result": {
+      "ops": 126159,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 25231.8,
+      "outcomes": {
+        "ok": 126159
+      },
+      "latency": {
+        "count": 126159,
+        "mean_us": 631.07,
+        "min_us": 5.4,
+        "p50_us": 13.57,
+        "p95_us": 2031.62,
+        "p99_us": 16777.22,
+        "p999_us": 57671.68,
+        "max_us": 228568.5
+      },
+      "per_kind": {
+        "write": {
+          "count": 126159,
+          "mean_us": 631.07,
+          "min_us": 5.4,
+          "p50_us": 13.57,
+          "p95_us": 2031.62,
+          "p99_us": 16777.22,
+          "p999_us": 57671.68,
+          "max_us": 228568.5
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.05,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "mix",
+    "params": {
+      "concurrency": 4,
+      "dist": "zipf-1.1",
+      "mix": "read-95"
+    },
+    "trial": 1,
+    "result": {
+      "ops": 29953,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 5990.6,
+      "outcomes": {
+        "ok": 29953
+      },
+      "latency": {
+        "count": 29953,
+        "mean_us": 653.49,
+        "min_us": 1,
+        "p50_us": 2.62,
+        "p95_us": 622.59,
+        "p99_us": 19922.94,
+        "p999_us": 71303.17,
+        "max_us": 145659.8
+      },
+      "per_kind": {
+        "read": {
+          "count": 28403,
+          "mean_us": 7.85,
+          "min_us": 1,
+          "p50_us": 2.56,
+          "p95_us": 16.13,
+          "p99_us": 35.84,
+          "p999_us": 442.37,
+          "max_us": 26147.3
+        },
+        "write": {
+          "count": 1550,
+          "mean_us": 12484.44,
+          "min_us": 281.5,
+          "p50_us": 6029.31,
+          "p95_us": 46137.34,
+          "p99_us": 81788.93,
+          "p999_us": 145659.8,
+          "max_us": 145659.8
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.01,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "mix",
+    "params": {
+      "concurrency": 4,
+      "dist": "zipf-1.1",
+      "mix": "read-95"
+    },
+    "trial": 2,
+    "result": {
+      "ops": 170405,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 34081,
+      "outcomes": {
+        "ok": 170405
+      },
+      "latency": {
+        "count": 170405,
+        "mean_us": 117.06,
+        "min_us": 0.5,
+        "p50_us": 1.82,
+        "p95_us": 83.97,
+        "p99_us": 2228.22,
+        "p999_us": 12582.91,
+        "max_us": 73771.5
+      },
+      "per_kind": {
+        "read": {
+          "count": 161968,
+          "mean_us": 2.68,
+          "min_us": 0.5,
+          "p50_us": 1.73,
+          "p95_us": 6.78,
+          "p99_us": 13.57,
+          "p999_us": 48.13,
+          "max_us": 1416.6
+        },
+        "write": {
+          "count": 8437,
+          "mean_us": 2312.77,
+          "min_us": 200.6,
+          "p50_us": 1736.7,
+          "p95_us": 4980.73,
+          "p99_us": 19398.66,
+          "p999_us": 39845.89,
+          "max_us": 73771.5
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.03,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "mix",
+    "params": {
+      "concurrency": 4,
+      "dist": "zipf-1.1",
+      "mix": "read-95"
+    },
+    "trial": 3,
+    "result": {
+      "ops": 188273,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 37654.6,
+      "outcomes": {
+        "ok": 188273
+      },
+      "latency": {
+        "count": 188273,
+        "mean_us": 105.81,
+        "min_us": 0.5,
+        "p50_us": 1.82,
+        "p95_us": 124.93,
+        "p99_us": 2228.22,
+        "p999_us": 7602.18,
+        "max_us": 76858.1
+      },
+      "per_kind": {
+        "read": {
+          "count": 178938,
+          "mean_us": 2.9,
+          "min_us": 0.5,
+          "p50_us": 1.73,
+          "p95_us": 6.66,
+          "p99_us": 13.57,
+          "p999_us": 62.46,
+          "max_us": 6748.1
+        },
+        "write": {
+          "count": 9335,
+          "mean_us": 2078.37,
+          "min_us": 208.2,
+          "p50_us": 1703.94,
+          "p95_us": 3342.34,
+          "p99_us": 13631.49,
+          "p999_us": 46137.34,
+          "max_us": 76858.1
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.03,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "mix",
+    "params": {
+      "concurrency": 4,
+      "dist": "zipf-1.1",
+      "mix": "read-50"
+    },
+    "trial": 1,
+    "result": {
+      "ops": 19508,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 3901.6,
+      "outcomes": {
+        "ok": 19508
+      },
+      "latency": {
+        "count": 19508,
+        "mean_us": 1023.35,
+        "min_us": 0.7,
+        "p50_us": 71.68,
+        "p95_us": 2818.05,
+        "p99_us": 6291.46,
+        "p999_us": 26214.4,
+        "max_us": 43930.7
+      },
+      "per_kind": {
+        "read": {
+          "count": 9771,
+          "mean_us": 7.2,
+          "min_us": 0.7,
+          "p50_us": 5.63,
+          "p95_us": 16.9,
+          "p99_us": 28.16,
+          "p999_us": 104.45,
+          "max_us": 1969
+        },
+        "write": {
+          "count": 9737,
+          "mean_us": 2043.06,
+          "min_us": 213.2,
+          "p50_us": 1736.7,
+          "p95_us": 4063.23,
+          "p99_us": 9437.18,
+          "p999_us": 33030.14,
+          "max_us": 43930.7
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.03,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "mix",
+    "params": {
+      "concurrency": 4,
+      "dist": "zipf-1.1",
+      "mix": "read-50"
+    },
+    "trial": 2,
+    "result": {
+      "ops": 11317,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 2263.4,
+      "outcomes": {
+        "ok": 11317
+      },
+      "latency": {
+        "count": 11317,
+        "mean_us": 1770.58,
+        "min_us": 0.7,
+        "p50_us": 253.95,
+        "p95_us": 6029.31,
+        "p99_us": 22020.1,
+        "p999_us": 44040.19,
+        "max_us": 65300.3
+      },
+      "per_kind": {
+        "read": {
+          "count": 5662,
+          "mean_us": 10.37,
+          "min_us": 0.7,
+          "p50_us": 6.53,
+          "p95_us": 24.06,
+          "p99_us": 52.22,
+          "p999_us": 294.91,
+          "max_us": 3469.2
+        },
+        "write": {
+          "count": 5655,
+          "mean_us": 3532.96,
+          "min_us": 233.6,
+          "p50_us": 2162.69,
+          "p95_us": 11534.34,
+          "p99_us": 30408.7,
+          "p999_us": 50331.65,
+          "max_us": 65300.3
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.03,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "mix",
+    "params": {
+      "concurrency": 4,
+      "dist": "zipf-1.1",
+      "mix": "read-50"
+    },
+    "trial": 3,
+    "result": {
+      "ops": 23217,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 4643.4,
+      "outcomes": {
+        "ok": 23217
+      },
+      "latency": {
+        "count": 23217,
+        "mean_us": 860.33,
+        "min_us": 0.6,
+        "p50_us": 37.89,
+        "p95_us": 2490.37,
+        "p99_us": 5373.95,
+        "p999_us": 14417.92,
+        "max_us": 29451.1
+      },
+      "per_kind": {
+        "read": {
+          "count": 11657,
+          "mean_us": 5.7,
+          "min_us": 0.6,
+          "p50_us": 4.61,
+          "p95_us": 13.06,
+          "p99_us": 23.04,
+          "p999_us": 92.16,
+          "max_us": 465.6
+        },
+        "write": {
+          "count": 11560,
+          "mean_us": 1722.14,
+          "min_us": 194.2,
+          "p50_us": 1605.63,
+          "p95_us": 3080.19,
+          "p99_us": 8126.46,
+          "p999_us": 16515.07,
+          "max_us": 29451.1
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.03,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "mix",
+    "params": {
+      "concurrency": 4,
+      "dist": "zipf-1.1",
+      "mix": "cas-20-read-60"
+    },
+    "trial": 1,
+    "result": {
+      "ops": 18206,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 3641.2,
+      "outcomes": {
+        "ok": 18206
+      },
+      "latency": {
+        "count": 18206,
+        "mean_us": 1104.76,
+        "min_us": 0.6,
+        "p50_us": 7.81,
+        "p95_us": 3145.73,
+        "p99_us": 16515.07,
+        "p999_us": 50331.65,
+        "max_us": 115411.6
+      },
+      "per_kind": {
+        "cas": {
+          "count": 3700,
+          "mean_us": 2626.18,
+          "min_us": 196,
+          "p50_us": 1605.63,
+          "p95_us": 9175.04,
+          "p99_us": 23592.96,
+          "p999_us": 85983.23,
+          "max_us": 108868.1
+        },
+        "read": {
+          "count": 10826,
+          "mean_us": 5.78,
+          "min_us": 0.6,
+          "p50_us": 3.84,
+          "p95_us": 15.1,
+          "p99_us": 37.89,
+          "p999_us": 188.42,
+          "max_us": 918
+        },
+        "write": {
+          "count": 3680,
+          "mean_us": 2808.11,
+          "min_us": 193.2,
+          "p50_us": 1638.4,
+          "p95_us": 10747.9,
+          "p99_us": 25690.11,
+          "p999_us": 62914.56,
+          "max_us": 115411.6
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.03,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "mix",
+    "params": {
+      "concurrency": 4,
+      "dist": "zipf-1.1",
+      "mix": "cas-20-read-60"
+    },
+    "trial": 2,
+    "result": {
+      "ops": 24504,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 4900.8,
+      "outcomes": {
+        "ok": 24504
+      },
+      "latency": {
+        "count": 24504,
+        "mean_us": 815.16,
+        "min_us": 0.6,
+        "p50_us": 7.55,
+        "p95_us": 2490.37,
+        "p99_us": 13107.2,
+        "p999_us": 18350.08,
+        "max_us": 51327.8
+      },
+      "per_kind": {
+        "cas": {
+          "count": 4944,
+          "mean_us": 1910.85,
+          "min_us": 190.8,
+          "p50_us": 1474.56,
+          "p95_us": 4849.66,
+          "p99_us": 14155.78,
+          "p999_us": 20447.23,
+          "max_us": 49324
+        },
+        "read": {
+          "count": 14577,
+          "mean_us": 4.78,
+          "min_us": 0.6,
+          "p50_us": 3.33,
+          "p95_us": 12.54,
+          "p99_us": 24.06,
+          "p999_us": 56.32,
+          "max_us": 802.6
+        },
+        "write": {
+          "count": 4983,
+          "mean_us": 2098.69,
+          "min_us": 192.6,
+          "p50_us": 1540.1,
+          "p95_us": 8126.46,
+          "p99_us": 14942.21,
+          "p999_us": 35651.58,
+          "max_us": 51327.8
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.03,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "mix",
+    "params": {
+      "concurrency": 4,
+      "dist": "zipf-1.1",
+      "mix": "cas-20-read-60"
+    },
+    "trial": 3,
+    "result": {
+      "ops": 15809,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 3161.8,
+      "outcomes": {
+        "ok": 15809
+      },
+      "latency": {
+        "count": 15809,
+        "mean_us": 1264.04,
+        "min_us": 0.5,
+        "p50_us": 8.45,
+        "p95_us": 3735.55,
+        "p99_us": 17825.79,
+        "p999_us": 106954.75,
+        "max_us": 430168.3
+      },
+      "per_kind": {
+        "cas": {
+          "count": 3203,
+          "mean_us": 3351.12,
+          "min_us": 186.4,
+          "p50_us": 1507.33,
+          "p95_us": 13107.2,
+          "p99_us": 31981.57,
+          "p999_us": 176160.77,
+          "max_us": 354847.3
+        },
+        "read": {
+          "count": 9484,
+          "mean_us": 5.67,
+          "min_us": 0.5,
+          "p50_us": 2.94,
+          "p95_us": 18.43,
+          "p99_us": 44.03,
+          "p999_us": 114.69,
+          "max_us": 620.4
+        },
+        "write": {
+          "count": 3122,
+          "mean_us": 2945.5,
+          "min_us": 184.7,
+          "p50_us": 1572.86,
+          "p95_us": 11534.34,
+          "p99_us": 24641.54,
+          "p999_us": 142606.34,
+          "max_us": 430168.3
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.03,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "mix",
+    "params": {
+      "concurrency": 4,
+      "dist": "zipf-1.1",
+      "mix": "scan20-10-read-90"
+    },
+    "trial": 1,
+    "result": {
+      "ops": 108519,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 21703.8,
+      "outcomes": {
+        "ok": 108519
+      },
+      "latency": {
+        "count": 108519,
+        "mean_us": 183.87,
+        "min_us": 0.5,
+        "p50_us": 2.24,
+        "p95_us": 1605.63,
+        "p99_us": 2555.9,
+        "p999_us": 12845.06,
+        "max_us": 21220.3
+      },
+      "per_kind": {
+        "read": {
+          "count": 86854,
+          "mean_us": 2.77,
+          "min_us": 0.5,
+          "p50_us": 1.73,
+          "p95_us": 7.17,
+          "p99_us": 14.59,
+          "p999_us": 63.49,
+          "max_us": 787.5
+        },
+        "scan": {
+          "count": 10904,
+          "mean_us": 15.69,
+          "min_us": 3.4,
+          "p50_us": 12.03,
+          "p95_us": 32.26,
+          "p99_us": 75.78,
+          "p999_us": 262.14,
+          "max_us": 6527.5
+        },
+        "write": {
+          "count": 10761,
+          "mean_us": 1816.04,
+          "min_us": 192.7,
+          "p50_us": 1605.63,
+          "p95_us": 3407.87,
+          "p99_us": 12845.06,
+          "p999_us": 16252.93,
+          "max_us": 21220.3
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.03,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "mix",
+    "params": {
+      "concurrency": 4,
+      "dist": "zipf-1.1",
+      "mix": "scan20-10-read-90"
+    },
+    "trial": 2,
+    "result": {
+      "ops": 34507,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 6901.4,
+      "outcomes": {
+        "ok": 34507
+      },
+      "latency": {
+        "count": 34507,
+        "mean_us": 578.68,
+        "min_us": 0.6,
+        "p50_us": 3.33,
+        "p95_us": 2097.15,
+        "p99_us": 11534.34,
+        "p999_us": 49283.07,
+        "max_us": 714042.8
+      },
+      "per_kind": {
+        "read": {
+          "count": 27604,
+          "mean_us": 6.05,
+          "min_us": 0.6,
+          "p50_us": 2.56,
+          "p95_us": 14.85,
+          "p99_us": 36.86,
+          "p999_us": 126.98,
+          "max_us": 29926.9
+        },
+        "scan": {
+          "count": 3428,
+          "mean_us": 40.6,
+          "min_us": 3.3,
+          "p50_us": 18.94,
+          "p95_us": 62.46,
+          "p99_us": 143.36,
+          "p999_us": 2752.51,
+          "max_us": 29889.2
+        },
+        "write": {
+          "count": 3475,
+          "mean_us": 5658.18,
+          "min_us": 243.9,
+          "p50_us": 2097.15,
+          "p95_us": 19922.94,
+          "p99_us": 49283.07,
+          "p999_us": 352321.54,
+          "max_us": 714042.8
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.02,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "mix",
+    "params": {
+      "concurrency": 4,
+      "dist": "zipf-1.1",
+      "mix": "scan20-10-read-90"
+    },
+    "trial": 3,
+    "result": {
+      "ops": 128943,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 25788.6,
+      "outcomes": {
+        "ok": 128943
+      },
+      "latency": {
+        "count": 128943,
+        "mean_us": 154.8,
+        "min_us": 0.5,
+        "p50_us": 1.73,
+        "p95_us": 1277.95,
+        "p99_us": 2228.22,
+        "p999_us": 12320.77,
+        "max_us": 23599
+      },
+      "per_kind": {
+        "read": {
+          "count": 103093,
+          "mean_us": 2.13,
+          "min_us": 0.5,
+          "p50_us": 1.41,
+          "p95_us": 5.76,
+          "p99_us": 11.01,
+          "p999_us": 39.94,
+          "max_us": 600.5
+        },
+        "scan": {
+          "count": 12878,
+          "mean_us": 12.83,
+          "min_us": 3.3,
+          "p50_us": 9.22,
+          "p95_us": 25.09,
+          "p99_us": 58.37,
+          "p999_us": 237.57,
+          "max_us": 5205.5
+        },
+        "write": {
+          "count": 12972,
+          "mean_us": 1509.11,
+          "min_us": 190.2,
+          "p50_us": 1277.95,
+          "p95_us": 2883.58,
+          "p99_us": 12320.77,
+          "p999_us": 18874.37,
+          "max_us": 23599
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.04,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "valuesize",
+    "params": {
+      "concurrency": 1,
+      "sync": "none",
+      "value_bytes": 16
+    },
+    "trial": 1,
+    "result": {
+      "ops": 1020401,
+      "elapsed_ns": 4999779000,
+      "throughput_ops_per_s": 204089.22074355686,
+      "outcomes": {
+        "ok": 1020401
+      },
+      "latency": {
+        "count": 1020401,
+        "mean_us": 4.74,
+        "min_us": 2.7,
+        "p50_us": 3.52,
+        "p95_us": 8.7,
+        "p99_us": 20.48,
+        "p999_us": 94.21,
+        "max_us": 89807.8
+      },
+      "per_kind": {
+        "write": {
+          "count": 1020401,
+          "mean_us": 4.74,
+          "min_us": 2.7,
+          "p50_us": 3.52,
+          "p95_us": 8.7,
+          "p99_us": 20.48,
+          "p999_us": 94.21,
+          "max_us": 89807.8
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.21,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "valuesize",
+    "params": {
+      "concurrency": 1,
+      "sync": "none",
+      "value_bytes": 16
+    },
+    "trial": 2,
+    "result": {
+      "ops": 716721,
+      "elapsed_ns": 4999758600,
+      "throughput_ops_per_s": 143351.1209921215,
+      "outcomes": {
+        "ok": 716721
+      },
+      "latency": {
+        "count": 716721,
+        "mean_us": 6.75,
+        "min_us": 2.7,
+        "p50_us": 4.22,
+        "p95_us": 13.06,
+        "p99_us": 35.84,
+        "p999_us": 135.17,
+        "max_us": 16639.6
+      },
+      "per_kind": {
+        "write": {
+          "count": 716721,
+          "mean_us": 6.75,
+          "min_us": 2.7,
+          "p50_us": 4.22,
+          "p95_us": 13.06,
+          "p99_us": 35.84,
+          "p999_us": 135.17,
+          "max_us": 16639.6
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.21,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "valuesize",
+    "params": {
+      "concurrency": 1,
+      "sync": "none",
+      "value_bytes": 16
+    },
+    "trial": 3,
+    "result": {
+      "ops": 713166,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 142633.2,
+      "outcomes": {
+        "ok": 713166
+      },
+      "latency": {
+        "count": 713166,
+        "mean_us": 6.79,
+        "min_us": 2.7,
+        "p50_us": 3.9,
+        "p95_us": 12.8,
+        "p99_us": 37.89,
+        "p999_us": 135.17,
+        "max_us": 16411.6
+      },
+      "per_kind": {
+        "write": {
+          "count": 713166,
+          "mean_us": 6.79,
+          "min_us": 2.7,
+          "p50_us": 3.9,
+          "p95_us": 12.8,
+          "p99_us": 37.89,
+          "p999_us": 135.17,
+          "max_us": 16411.6
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.21,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "valuesize",
+    "params": {
+      "concurrency": 1,
+      "sync": "none",
+      "value_bytes": 128
+    },
+    "trial": 1,
+    "result": {
+      "ops": 591890,
+      "elapsed_ns": 4999922800,
+      "throughput_ops_per_s": 118379.82778454099,
+      "outcomes": {
+        "ok": 591890
+      },
+      "latency": {
+        "count": 591890,
+        "mean_us": 8.2,
+        "min_us": 2.8,
+        "p50_us": 5.63,
+        "p95_us": 16.9,
+        "p99_us": 49.15,
+        "p999_us": 155.65,
+        "max_us": 2251.5
+      },
+      "per_kind": {
+        "write": {
+          "count": 591890,
+          "mean_us": 8.2,
+          "min_us": 2.8,
+          "p50_us": 5.63,
+          "p95_us": 16.9,
+          "p99_us": 49.15,
+          "p999_us": 155.65,
+          "max_us": 2251.5
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.06,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "valuesize",
+    "params": {
+      "concurrency": 1,
+      "sync": "none",
+      "value_bytes": 128
+    },
+    "trial": 2,
+    "result": {
+      "ops": 588080,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 117616,
+      "outcomes": {
+        "ok": 588080
+      },
+      "latency": {
+        "count": 588080,
+        "mean_us": 8.26,
+        "min_us": 2.9,
+        "p50_us": 6.02,
+        "p95_us": 16.13,
+        "p99_us": 52.22,
+        "p999_us": 167.94,
+        "max_us": 5799.7
+      },
+      "per_kind": {
+        "write": {
+          "count": 588080,
+          "mean_us": 8.26,
+          "min_us": 2.9,
+          "p50_us": 6.02,
+          "p95_us": 16.13,
+          "p99_us": 52.22,
+          "p999_us": 167.94,
+          "max_us": 5799.7
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.06,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "valuesize",
+    "params": {
+      "concurrency": 1,
+      "sync": "none",
+      "value_bytes": 128
+    },
+    "trial": 3,
+    "result": {
+      "ops": 798726,
+      "elapsed_ns": 4999850400,
+      "throughput_ops_per_s": 159749.97971939322,
+      "outcomes": {
+        "ok": 798726
+      },
+      "latency": {
+        "count": 798726,
+        "mean_us": 6.07,
+        "min_us": 2.9,
+        "p50_us": 3.84,
+        "p95_us": 11.78,
+        "p99_us": 36.86,
+        "p999_us": 131.07,
+        "max_us": 5932
+      },
+      "per_kind": {
+        "write": {
+          "count": 798726,
+          "mean_us": 6.07,
+          "min_us": 2.9,
+          "p50_us": 3.84,
+          "p95_us": 11.78,
+          "p99_us": 36.86,
+          "p999_us": 131.07,
+          "max_us": 5932
+        }
+      }
+    },
+    "extra": {
+      "compactions": 0,
+      "flushes": 0,
+      "tables": 0,
+      "write_amplification": 1.06,
+      "write_stalls": 0
+    }
+  },
+  {
+    "scenario": "valuesize",
+    "params": {
+      "concurrency": 1,
+      "sync": "none",
+      "value_bytes": 1024
+    },
+    "trial": 1,
+    "result": {
+      "ops": 331661,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 66332.2,
+      "outcomes": {
+        "ok": 331661
+      },
+      "latency": {
+        "count": 331661,
+        "mean_us": 14.78,
+        "min_us": 3.6,
+        "p50_us": 10.5,
+        "p95_us": 25.6,
+        "p99_us": 77.82,
+        "p999_us": 270.33,
+        "max_us": 104092.9
+      },
+      "per_kind": {
+        "write": {
+          "count": 331661,
+          "mean_us": 14.78,
+          "min_us": 3.6,
+          "p50_us": 10.5,
+          "p95_us": 25.6,
+          "p99_us": 77.82,
+          "p999_us": 270.33,
+          "max_us": 104092.9
+        }
+      }
+    },
+    "extra": {
+      "compactions": 28,
+      "flushes": 88,
+      "tables": 4,
+      "write_amplification": 2.4,
+      "write_stalls": 18
+    }
+  },
+  {
+    "scenario": "valuesize",
+    "params": {
+      "concurrency": 1,
+      "sync": "none",
+      "value_bytes": 1024
+    },
+    "trial": 2,
+    "result": {
+      "ops": 408750,
+      "elapsed_ns": 4999751200,
+      "throughput_ops_per_s": 81754.06808242778,
+      "outcomes": {
+        "ok": 408750
+      },
+      "latency": {
+        "count": 408750,
+        "mean_us": 11.99,
+        "min_us": 3.6,
+        "p50_us": 5.89,
+        "p95_us": 19.45,
+        "p99_us": 61.44,
+        "p999_us": 225.28,
+        "max_us": 68680.5
+      },
+      "per_kind": {
+        "write": {
+          "count": 408750,
+          "mean_us": 11.99,
+          "min_us": 3.6,
+          "p50_us": 5.89,
+          "p95_us": 19.45,
+          "p99_us": 61.44,
+          "p999_us": 225.28,
+          "max_us": 68680.5
+        }
+      }
+    },
+    "extra": {
+      "compactions": 33,
+      "flushes": 106,
+      "tables": 7,
+      "write_amplification": 2.39,
+      "write_stalls": 23
+    }
+  },
+  {
+    "scenario": "valuesize",
+    "params": {
+      "concurrency": 1,
+      "sync": "none",
+      "value_bytes": 1024
+    },
+    "trial": 3,
+    "result": {
+      "ops": 348977,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 69795.4,
+      "outcomes": {
+        "ok": 348977
+      },
+      "latency": {
+        "count": 348977,
+        "mean_us": 14.09,
+        "min_us": 3.6,
+        "p50_us": 5.76,
+        "p95_us": 18.43,
+        "p99_us": 58.37,
+        "p999_us": 221.18,
+        "max_us": 156592.7
+      },
+      "per_kind": {
+        "write": {
+          "count": 348977,
+          "mean_us": 14.09,
+          "min_us": 3.6,
+          "p50_us": 5.76,
+          "p95_us": 18.43,
+          "p99_us": 58.37,
+          "p999_us": 221.18,
+          "max_us": 156592.7
+        }
+      }
+    },
+    "extra": {
+      "compactions": 29,
+      "flushes": 93,
+      "tables": 6,
+      "write_amplification": 2.4,
+      "write_stalls": 30
+    }
+  },
+  {
+    "scenario": "valuesize",
+    "params": {
+      "concurrency": 1,
+      "sync": "none",
+      "value_bytes": 8192
+    },
+    "trial": 1,
+    "result": {
+      "ops": 6265,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 1253,
+      "outcomes": {
+        "ok": 6265
+      },
+      "latency": {
+        "count": 6265,
+        "mean_us": 800.91,
+        "min_us": 11.1,
+        "p50_us": 31.74,
+        "p95_us": 104.45,
+        "p99_us": 225.28,
+        "p999_us": 327155.71,
+        "max_us": 697637.5
+      },
+      "per_kind": {
+        "write": {
+          "count": 6265,
+          "mean_us": 800.91,
+          "min_us": 11.1,
+          "p50_us": 31.74,
+          "p95_us": 104.45,
+          "p99_us": 225.28,
+          "p999_us": 327155.71,
+          "max_us": 697637.5
+        }
+      }
+    },
+    "extra": {
+      "compactions": 16,
+      "flushes": 24,
+      "tables": 10,
+      "write_amplification": 7.63,
+      "write_stalls": 36
+    }
+  },
+  {
+    "scenario": "valuesize",
+    "params": {
+      "concurrency": 1,
+      "sync": "none",
+      "value_bytes": 8192
+    },
+    "trial": 2,
+    "result": {
+      "ops": 6759,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 1351.8,
+      "outcomes": {
+        "ok": 6759
+      },
+      "latency": {
+        "count": 6759,
+        "mean_us": 718.31,
+        "min_us": 11.8,
+        "p50_us": 34.82,
+        "p95_us": 135.17,
+        "p99_us": 327.68,
+        "p999_us": 394264.58,
+        "max_us": 510748.3
+      },
+      "per_kind": {
+        "write": {
+          "count": 6759,
+          "mean_us": 718.31,
+          "min_us": 11.8,
+          "p50_us": 34.82,
+          "p95_us": 135.17,
+          "p99_us": 327.68,
+          "p999_us": 394264.58,
+          "max_us": 510748.3
+        }
+      }
+    },
+    "extra": {
+      "compactions": 17,
+      "flushes": 25,
+      "tables": 11,
+      "write_amplification": 7.91,
+      "write_stalls": 41
+    }
+  },
+  {
+    "scenario": "valuesize",
+    "params": {
+      "concurrency": 1,
+      "sync": "none",
+      "value_bytes": 8192
+    },
+    "trial": 3,
+    "result": {
+      "ops": 6244,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 1248.8,
+      "outcomes": {
+        "ok": 6244
+      },
+      "latency": {
+        "count": 6244,
+        "mean_us": 806.26,
+        "min_us": 11.1,
+        "p50_us": 32.77,
+        "p95_us": 118.78,
+        "p99_us": 253.95,
+        "p999_us": 343932.93,
+        "max_us": 816848.3
+      },
+      "per_kind": {
+        "write": {
+          "count": 6244,
+          "mean_us": 806.26,
+          "min_us": 11.1,
+          "p50_us": 32.77,
+          "p95_us": 118.78,
+          "p99_us": 253.95,
+          "p999_us": 343932.93,
+          "max_us": 816848.3
+        }
+      }
+    },
+    "extra": {
+      "compactions": 17,
+      "flushes": 25,
+      "tables": 9,
+      "write_amplification": 7.78,
+      "write_stalls": 41
+    }
+  },
+  {
+    "scenario": "recovery",
+    "params": {
+      "value_bytes": 128,
+      "wal_records": 10000
+    },
+    "trial": 1,
+    "result": {
+      "ops": 0,
+      "elapsed_ns": 0,
+      "throughput_ops_per_s": 0,
+      "outcomes": null,
+      "latency": {
+        "count": 0,
+        "mean_us": 0,
+        "min_us": 0,
+        "p50_us": 0,
+        "p95_us": 0,
+        "p99_us": 0,
+        "p999_us": 0,
+        "max_us": 0
+      },
+      "per_kind": null
+    },
+    "extra": {
+      "open_ms": 98.535
+    }
+  },
+  {
+    "scenario": "recovery",
+    "params": {
+      "value_bytes": 128,
+      "wal_records": 10000
+    },
+    "trial": 2,
+    "result": {
+      "ops": 0,
+      "elapsed_ns": 0,
+      "throughput_ops_per_s": 0,
+      "outcomes": null,
+      "latency": {
+        "count": 0,
+        "mean_us": 0,
+        "min_us": 0,
+        "p50_us": 0,
+        "p95_us": 0,
+        "p99_us": 0,
+        "p999_us": 0,
+        "max_us": 0
+      },
+      "per_kind": null
+    },
+    "extra": {
+      "open_ms": 106.162
+    }
+  },
+  {
+    "scenario": "recovery",
+    "params": {
+      "value_bytes": 128,
+      "wal_records": 10000
+    },
+    "trial": 3,
+    "result": {
+      "ops": 0,
+      "elapsed_ns": 0,
+      "throughput_ops_per_s": 0,
+      "outcomes": null,
+      "latency": {
+        "count": 0,
+        "mean_us": 0,
+        "min_us": 0,
+        "p50_us": 0,
+        "p95_us": 0,
+        "p99_us": 0,
+        "p999_us": 0,
+        "max_us": 0
+      },
+      "per_kind": null
+    },
+    "extra": {
+      "open_ms": 80.826
+    }
+  },
+  {
+    "scenario": "recovery",
+    "params": {
+      "value_bytes": 128,
+      "wal_records": 50000
+    },
+    "trial": 1,
+    "result": {
+      "ops": 0,
+      "elapsed_ns": 0,
+      "throughput_ops_per_s": 0,
+      "outcomes": null,
+      "latency": {
+        "count": 0,
+        "mean_us": 0,
+        "min_us": 0,
+        "p50_us": 0,
+        "p95_us": 0,
+        "p99_us": 0,
+        "p999_us": 0,
+        "max_us": 0
+      },
+      "per_kind": null
+    },
+    "extra": {
+      "open_ms": 427.539
+    }
+  },
+  {
+    "scenario": "recovery",
+    "params": {
+      "value_bytes": 128,
+      "wal_records": 50000
+    },
+    "trial": 2,
+    "result": {
+      "ops": 0,
+      "elapsed_ns": 0,
+      "throughput_ops_per_s": 0,
+      "outcomes": null,
+      "latency": {
+        "count": 0,
+        "mean_us": 0,
+        "min_us": 0,
+        "p50_us": 0,
+        "p95_us": 0,
+        "p99_us": 0,
+        "p999_us": 0,
+        "max_us": 0
+      },
+      "per_kind": null
+    },
+    "extra": {
+      "open_ms": 410.501
+    }
+  },
+  {
+    "scenario": "recovery",
+    "params": {
+      "value_bytes": 128,
+      "wal_records": 50000
+    },
+    "trial": 3,
+    "result": {
+      "ops": 0,
+      "elapsed_ns": 0,
+      "throughput_ops_per_s": 0,
+      "outcomes": null,
+      "latency": {
+        "count": 0,
+        "mean_us": 0,
+        "min_us": 0,
+        "p50_us": 0,
+        "p95_us": 0,
+        "p99_us": 0,
+        "p999_us": 0,
+        "max_us": 0
+      },
+      "per_kind": null
+    },
+    "extra": {
+      "open_ms": 454.534
+    }
+  },
+  {
+    "scenario": "recovery",
+    "params": {
+      "value_bytes": 128,
+      "wal_records": 100000
+    },
+    "trial": 1,
+    "result": {
+      "ops": 0,
+      "elapsed_ns": 0,
+      "throughput_ops_per_s": 0,
+      "outcomes": null,
+      "latency": {
+        "count": 0,
+        "mean_us": 0,
+        "min_us": 0,
+        "p50_us": 0,
+        "p95_us": 0,
+        "p99_us": 0,
+        "p999_us": 0,
+        "max_us": 0
+      },
+      "per_kind": null
+    },
+    "extra": {
+      "open_ms": 945.843
+    }
+  },
+  {
+    "scenario": "recovery",
+    "params": {
+      "value_bytes": 128,
+      "wal_records": 100000
+    },
+    "trial": 2,
+    "result": {
+      "ops": 0,
+      "elapsed_ns": 0,
+      "throughput_ops_per_s": 0,
+      "outcomes": null,
+      "latency": {
+        "count": 0,
+        "mean_us": 0,
+        "min_us": 0,
+        "p50_us": 0,
+        "p95_us": 0,
+        "p99_us": 0,
+        "p999_us": 0,
+        "max_us": 0
+      },
+      "per_kind": null
+    },
+    "extra": {
+      "open_ms": 998.857
+    }
+  },
+  {
+    "scenario": "recovery",
+    "params": {
+      "value_bytes": 128,
+      "wal_records": 100000
+    },
+    "trial": 3,
+    "result": {
+      "ops": 0,
+      "elapsed_ns": 0,
+      "throughput_ops_per_s": 0,
+      "outcomes": null,
+      "latency": {
+        "count": 0,
+        "mean_us": 0,
+        "min_us": 0,
+        "p50_us": 0,
+        "p95_us": 0,
+        "p99_us": 0,
+        "p999_us": 0,
+        "max_us": 0
+      },
+      "per_kind": null
+    },
+    "extra": {
+      "open_ms": 905.636
+    }
+  },
+  {
+    "scenario": "compaction",
+    "params": {
+      "concurrency": 4,
+      "delete_frac": 0.2
+    },
+    "trial": 1,
+    "result": {
+      "ops": 212315,
+      "elapsed_ns": 4999833200,
+      "throughput_ops_per_s": 42464.41661293821,
+      "outcomes": {
+        "ok": 212315
+      },
+      "latency": {
+        "count": 212315,
+        "mean_us": 93.5,
+        "min_us": 3,
+        "p50_us": 19.97,
+        "p95_us": 262.14,
+        "p99_us": 671.74,
+        "p999_us": 3407.87,
+        "max_us": 8681.6
+      },
+      "per_kind": {
+        "delete": {
+          "count": 42817,
+          "mean_us": 104.65,
+          "min_us": 3.4,
+          "p50_us": 32.26,
+          "p95_us": 270.33,
+          "p99_us": 737.28,
+          "p999_us": 3407.87,
+          "max_us": 8585.2
+        },
+        "write": {
+          "count": 169498,
+          "mean_us": 90.68,
+          "min_us": 3,
+          "p50_us": 12.54,
+          "p95_us": 262.14,
+          "p99_us": 655.36,
+          "p999_us": 3407.87,
+          "max_us": 8681.6
+        }
+      }
+    },
+    "extra": {
+      "compactions": 58,
+      "flushes": 179,
+      "live_keys": 8059,
+      "live_logical_bytes": 1136319,
+      "space_amplification": 2.65,
+      "table_bytes_end": 3010574,
+      "tables_end": 3,
+      "write_amplification": 3.24
+    }
+  },
+  {
+    "scenario": "compaction",
+    "params": {
+      "concurrency": 4,
+      "delete_frac": 0.2
+    },
+    "trial": 2,
+    "result": {
+      "ops": 210659,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 42131.8,
+      "outcomes": {
+        "ok": 210659
+      },
+      "latency": {
+        "count": 210659,
+        "mean_us": 94.37,
+        "min_us": 3,
+        "p50_us": 20.48,
+        "p95_us": 270.33,
+        "p99_us": 671.74,
+        "p999_us": 3473.41,
+        "max_us": 16931.5
+      },
+      "per_kind": {
+        "delete": {
+          "count": 42214,
+          "mean_us": 104.77,
+          "min_us": 3.7,
+          "p50_us": 32.26,
+          "p95_us": 278.53,
+          "p99_us": 704.51,
+          "p999_us": 3473.41,
+          "max_us": 16851.2
+        },
+        "write": {
+          "count": 168445,
+          "mean_us": 91.76,
+          "min_us": 3,
+          "p50_us": 12.54,
+          "p95_us": 262.14,
+          "p99_us": 655.36,
+          "p999_us": 3538.94,
+          "max_us": 16931.5
+        }
+      }
+    },
+    "extra": {
+      "compactions": 58,
+      "flushes": 179,
+      "live_keys": 8004,
+      "live_logical_bytes": 1128564,
+      "space_amplification": 2.62,
+      "table_bytes_end": 2962040,
+      "tables_end": 3,
+      "write_amplification": 3.25
+    }
+  },
+  {
+    "scenario": "compaction",
+    "params": {
+      "concurrency": 4,
+      "delete_frac": 0.2
+    },
+    "trial": 3,
+    "result": {
+      "ops": 214956,
+      "elapsed_ns": 5000000000,
+      "throughput_ops_per_s": 42991.2,
+      "outcomes": {
+        "ok": 214956
+      },
+      "latency": {
+        "count": 214956,
+        "mean_us": 92.44,
+        "min_us": 3.1,
+        "p50_us": 19.45,
+        "p95_us": 262.14,
+        "p99_us": 655.36,
+        "p999_us": 3473.41,
+        "max_us": 10098.1
+      },
+      "per_kind": {
+        "delete": {
+          "count": 42861,
+          "mean_us": 104.28,
+          "min_us": 3.3,
+          "p50_us": 31.74,
+          "p95_us": 278.53,
+          "p99_us": 704.51,
+          "p999_us": 3473.41,
+          "max_us": 10098.1
+        },
+        "write": {
+          "count": 172095,
+          "mean_us": 89.49,
+          "min_us": 3.1,
+          "p50_us": 12.29,
+          "p95_us": 258.05,
+          "p99_us": 638.98,
+          "p999_us": 3473.41,
+          "max_us": 10021.7
+        }
+      }
+    },
+    "extra": {
+      "compactions": 58,
+      "flushes": 180,
+      "live_keys": 8060,
+      "live_logical_bytes": 1136460,
+      "space_amplification": 2.74,
+      "table_bytes_end": 3118511,
+      "tables_end": 4,
+      "write_amplification": 3.24
+    }
+  }
+]

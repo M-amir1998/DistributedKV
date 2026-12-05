@@ -15,6 +15,7 @@ import (
 	"sync"
 
 	"github.com/M-amir1998/DistributedKV/internal/keyspace"
+	"github.com/M-amir1998/DistributedKV/internal/lsm"
 	"github.com/M-amir1998/DistributedKV/internal/storage"
 	"github.com/M-amir1998/DistributedKV/pkg/kv"
 )
@@ -25,6 +26,7 @@ type Engine struct {
 	store  storage.Store
 	limits kv.Limits
 	closed bool
+	lsm    *lsm.DB // set by Open
 }
 
 // New wraps an existing store. It is used by Open and by tests that supply the

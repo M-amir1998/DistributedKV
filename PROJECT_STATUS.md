@@ -30,7 +30,7 @@ evidence, as listed).
 | 4 | Ordered memtable | IMPLEMENTED | 5-seed differential vs sorted map, SeekGE lower-bound probes, seeded structure determinism, no-aliasing, batch atomicity under concurrent iterators; race-clean in Linux container |
 | 5 | SSTables and Bloom filter | IMPLEMENTED | every-byte flip corruption test, truncation, ordering/overlap validation, FuzzOpen + bloom FuzzDecode, no false negatives, measured FPR close to theory (docs/storage/SSTABLE.md) |
 | 6 | LSM manifest, flush and compaction | VALIDATED (crash model) | kill at all 1,169 mutating ops of a flush+compaction workload + torn-tail power loss, crash during recovery, 6-seed differential vs oracle with reopen/compaction, tombstone non-resurrection, fail-closed cases, race-clean |
-| 7 | Embedded API and standalone benchmark | PLANNED | |
+| 7 | Embedded API and standalone benchmark | IMPLEMENTED | `engine.Open` over the LSM; full engine contract suite run on both reference and LSM backends; `internal/bench` histogram/workload/runner tests; measured standalone baseline (docs/benchmarks/STANDALONE.md) |
 | 8 | Raft core + deterministic simulator | PLANNED | |
 | 9 | Raft replication and commit | PLANNED | |
 | 10 | Durable Raft store | PLANNED | |

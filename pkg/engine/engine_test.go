@@ -5,14 +5,37 @@ import (
 	"errors"
 	"fmt"
 	"math/rand"
+	"os"
 	"sync"
 	"testing"
 
 	"github.com/M-amir1998/DistributedKV/internal/refmodel"
+	"github.com/M-amir1998/DistributedKV/internal/vfs"
 	"github.com/M-amir1998/DistributedKV/pkg/kv"
 )
 
-func newRef() *Engine { return New(refmodel.New(), kv.DefaultLimits()) }
+// backend selects the store used by newRef: the reference model or the
+// persistent LSM on an in-memory filesystem. TestMain runs every test twice.
+var backend = "ref"
+
+func newRef() *Engine {
+	if backend == "lsm" {
+		e, err := Open(Options{Dir: "/e", fs: vfs.NewMem(), MemtableBytes: 4096})
+		if err != nil {
+			panic(err)
+		}
+		return e
+	}
+	return New(refmodel.New(), kv.DefaultLimits())
+}
+
+func TestMain(m *testing.M) {
+	if code := m.Run(); code != 0 {
+		os.Exit(code)
+	}
+	backend = "lsm"
+	os.Exit(m.Run())
+}
 
 func TestEngineContract(t *testing.T) {
 	e := newRef()
@@ -212,5 +235,50 @@ func TestClosedEngine(t *testing.T) {
 	}
 	if err := e.Close(); !errors.Is(err, kv.ErrClosed) {
 		t.Fatalf("double close: %v", err)
+	}
+}
+
+func TestOpenPersistsAcrossReopen(t *testing.T) {
+	dir := t.TempDir()
+	e, err := Open(Options{Dir: dir, MemtableBytes: 1024})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i := 0; i < 200; i++ {
+		e.Put([]byte(fmt.Sprintf("k%03d", i)), bytes.Repeat([]byte{byte(i)}, 20))
+	}
+	e.Delete([]byte("k007"))
+	b := NewWriteBatch()
+	b.Put([]byte("batch-a"), []byte("1"))
+	b.Put([]byte("batch-b"), []byte("2"))
+	bv, _ := e.Write(b)
+	last := e.LastVersion()
+	if err := e.Close(); err != nil {
+		t.Fatal(err)
+	}
+	e, err = Open(Options{Dir: dir})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer e.Close()
+	if e.LastVersion() != last {
+		t.Fatalf("version %d after reopen, want %d", e.LastVersion(), last)
+	}
+	if _, err := e.Get([]byte("k007")); !errors.Is(err, kv.ErrNotFound) {
+		t.Fatalf("deleted key: %v", err)
+	}
+	it, err := e.Get([]byte("k150"))
+	if err != nil || !bytes.Equal(it.Value, bytes.Repeat([]byte{150}, 20)) {
+		t.Fatalf("k150: %v", err)
+	}
+	a, _ := e.Get([]byte("batch-a"))
+	if a.Version != bv {
+		t.Fatalf("batch version %d want %d", a.Version, bv)
+	}
+	if st, ok := e.Stats(); !ok || st.Tables == 0 {
+		t.Fatalf("expected flushed tables: %+v", st)
+	}
+	if _, err := Open(Options{Dir: dir}); err == nil {
+		t.Fatal("second open of a locked directory must fail")
 	}
 }

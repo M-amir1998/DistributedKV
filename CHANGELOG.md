@@ -27,3 +27,8 @@ versioning once a release is tagged; until then versions are `v0.1.0-dev`.
   flush publication, size-tiered compaction with safe tombstone handling,
   k-way merge scans, fail-closed recovery, sync modes, disk quota and
   crash-at-every-boundary tests.
+- `engine.Open` (persistent embedded engine over the LSM), `internal/bench`
+  (log-linear histograms, seeded uniform/zipf workloads, closed/open-loop
+  runner, high-resolution Windows clock, results manifests) and
+  `cmd/dkv-bench` standalone scenarios with a measured baseline in
+  docs/benchmarks/STANDALONE.md.

@@ -1,0 +1,22 @@
+{
+  "created_utc": "2026-12-05T01:28:02Z",
+  "environment": {
+    "goos": "windows",
+    "goarch": "amd64",
+    "go_version": "go1.27.4",
+    "num_cpu": 12,
+    "cpu_model": "13th Gen Intel(R) Core(TM) i5-1335U",
+    "filesystem": "NTFS",
+    "commit_sha": "d67224f1ac1c174b2528516b3af6288ffccb6a85",
+    "dirty_worktree": true
+  },
+  "kind": "real-process single-node measurement",
+  "latency_clock": "QueryPerformanceCounter",
+  "notes": [
+    "Single-node embedded engine on the local filesystem; not comparable to cluster or production numbers.",
+    "Closed-loop runs: latency excludes external queueing; throughput counts successful operations only.",
+    "Each trial uses a fresh data directory preloaded with the profile's key count."
+  ],
+  "run_id": "standalone-small-20261205T012313Z",
+  "trials": 54
+}

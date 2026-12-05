@@ -2,9 +2,12 @@
 
 ## Current milestone
 
-Milestone 6 complete (`internal/lsm`). Next: milestone 7 — `engine.Open`
-over the LSM, standalone `dkv-bench` (seeded workloads, histograms, results
-manifest), measured baseline docs.
+Milestone 7 complete (`engine.Open`, `internal/bench`, `cmd/dkv-bench`,
+docs/benchmarks/STANDALONE.md). Next: milestone 8 — Raft core
+(`internal/raft`), node driver (`internal/node`), in-memory durable model
+(`internal/raftstore`) and the deterministic simulator
+(`internal/simulator`) with election-safety tests and JSONL traces.
+Uncommitted M8 drafts may exist in those packages.
 
 ## Resume commands
 
