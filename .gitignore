@@ -1,0 +1,31 @@
+# Build outputs
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+coverage*.txt
+coverage*.html
+
+# Runtime / disposable data (never commit node state)
+/data/
+/var/
+/results/*/
+!/results/README.md
+*.dkvsnap
+*.wal
+*.sst
+
+# Local tooling and certificates
+/.tools/
+/certs/
+*.pem
+*.key
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Fuzz caches stay outside the repo; corpus seeds live in testdata/fuzz
