@@ -17,8 +17,8 @@ import (
 //
 // Encoding: "DKVMAN01" | version u32 | nextFile u64 | logNumber u64 |
 // count uvarint | count × table | crc32c u32 (over everything before it)
-// table: fileNum u64 | size u64 | entries u64 | minSeq u64 | maxSeq u64 |
-//        smallest bytes | largest bytes
+// where each table is fileNum u64 | size u64 | entries u64 | minSeq u64 |
+// maxSeq u64 | smallest bytes | largest bytes.
 const (
 	manifestName    = "MANIFEST"
 	manifestMagic   = "DKVMAN01"
